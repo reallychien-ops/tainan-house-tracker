@@ -427,7 +427,7 @@ def run_daily_check(scan_new=True):
         json.dump(logs[:60], f, ensure_ascii=False, indent=2)
 
     git = ["git", "-C", BASE_DIR]
-    subprocess.run(git + ["add", "properties.json", "daily_check_log.json", "market.json"], capture_output=True)
+    subprocess.run(git + ["add", "properties.json", "daily_check_log.json", "market.json", "deals"], capture_output=True)
     subprocess.run(git + ["commit", "-m", f"Daily check {now_str}"], capture_output=True)
     push = subprocess.run(git + ["push", "origin", "main"], capture_output=True, text=True)
     if push.returncode != 0:

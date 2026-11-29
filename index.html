@@ -224,6 +224,11 @@ svg.i{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.9;stro
 .mk-tbl td:first-child,.mk-tbl th:first-child{text-align:left}
 .mk-tbl .thin{color:var(--muted)}
 .mk-tip{font-size:12px;color:var(--ink-2);min-height:18px}
+.mk-q{display:flex;gap:6px;margin:12px 0 6px}
+.mk-q input{flex:1;min-width:0;padding:8px 10px;border:1px solid var(--line);border-radius:10px;font:inherit;font-size:14px;background:var(--surface-2);color:var(--ink)}
+.mk-q button{border:0;border-radius:10px;padding:0 14px;background:var(--ink);color:#fff;font:inherit;font-size:13px}
+.mk-box svg{width:100%;height:auto;aspect-ratio:320/236;display:block}
+.mk-box h3{margin:4px 0;font-size:14px}
 .push-row{display:flex;align-items:center;gap:8px;padding:10px 12px;margin-bottom:14px;border-radius:12px;background:var(--surface-2);font-size:13px;color:var(--ink-2)}
 .push-row span{flex:1}
 .push-row svg.i{width:17px;height:17px;flex:none}
@@ -797,7 +802,7 @@ function openLog(){
 $('#btnLog').onclick = openLog; $('#btnLogM').onclick = openLog;
 
 /* ---------- 各區行情（build_market.py 每季算好 market.json）：新屋／二手 5–20 年／二手 20 年以上分開，漲幅＝最早兩年對最近兩年合併的中位數（兩段都要 ≥ chg_min_n 筆，小區逐年比會被一兩間拉偏） ---------- */
-let mkt = null, mkSel = {t: safeGet('tainan_mk_t') || 'house', seg: 'mid', m: 'unit', open: null};
+let mkt = null, mkSel = {t: safeGet('tainan_mk_t') || 'house', seg: 'mid', m: 'unit', open: null, q: ''};
 const MK_COL = {new: '#d97706', mid: '#2563eb', old: '#db2777'};
 const MK_SEG = {new: '新屋', mid: '二手 5–20 年', old: '二手 20 年+'};
 async function openMkt(){
@@ -868,20 +873,81 @@ function mkDetail(d){
     <svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${d} ${mkt.types[mkSel.t]} 歷年${mkSel.m === 'unit' ? '每坪單價' : '總價'}">${g}</svg>
     <div class="mk-tip">點圖上的年份看數字</div>
     <table class="mk-tbl"><tr><th>年</th>${Object.values(MK_SEG).map(l => `<th>${l}（筆）</th>`).join('')}</tr>
-      ${ys.map(yr => `<tr><td>${yr}</td>${Object.keys(MK_SEG).map(k => `<td>${cell(sers[k], yr)}</td>`).join('')}</tr>`).join('')}</table></div>`;
+      ${ys.map(yr => `<tr><td>${yr}</td>${Object.keys(MK_SEG).map(k => `<td>${cell(sers[k], yr)}</td>`).join('')}</tr>`).join('')}</table>
+    <form class="mk-q"><input name="q" value="${esc(mkSel.q)}" placeholder="搜尋${d}的路名，例如 湖美" enterkeyhint="search"><button>搜尋</button></form>
+    <div class="mk-box">${mkSel.q ? mkBox(d) : ''}</div></div>`;
+}
+/* 路名搜尋：deals/<區>.json 逐筆成交，每年一個盒鬚圖（盒＝中間一半、鬚＝1.5 倍盒長內、外面的點＝極端值），每筆都畫點、顏色＝屋齡段 */
+const mkDeals = {}, MK_SEG1 = {n: 'new', m: 'mid', o: 'old'}, mkNorm = s => s.normalize('NFKC').replace(/台/g, '臺').trim();
+let mkHits = [];
+async function mkSearch(d){
+  if (!mkDeals[d]){
+    try { mkDeals[d] = await fetch(DATA_BASE + `deals/${encodeURIComponent(d)}.json`, {cache: 'no-cache'}).then(r => r.json()); }
+    catch (e) { return '<div class="empty">成交資料讀取失敗</div>'; }
+  }
+  return mkBox(d);
+}
+function mkBox(d){
+  if (!mkDeals[d]){ mkSearch(d).then(h => { const el = $(`.mk-det[data-d="${d}"] .mk-box`); if (el) el.innerHTML = h; }); return '<div class="empty">載入中…</div>'; }
+  const q = mkNorm(mkSel.q), all = mkDeals[d].filter(r => mkNorm(r[1]).includes(q)), vi = mkSel.m === 'unit' ? 7 : 6;
+  mkHits = all.filter(r => r[2] === mkSel.t[0]);
+  const tn = {h: '透天', e: '有電梯', w: '無電梯'}, u = mkSel.m === 'unit' ? ' 萬/坪' : ' 萬';
+  if (!mkHits.length){
+    const other = Object.entries(tn).map(([k, l]) => [l, all.filter(r => r[2] === k).length]).filter(x => x[1]);
+    return `<div class="empty">${esc(d)}找不到「${esc(q)}」的${tn[mkSel.t[0]]}成交${other.length ? `（${other.map(x => `${x[0]} ${x[1]} 筆`).join('、')}，上面切類型看）` : '，試試只打路名'}</div>`;
+  }
+  const W = 320, H = 236, L = 40, R = 10, T = 12, B = 204, ys = mkt.years, step = (W - L - R - 30) / (ys.length - 1), x = i => L + 15 + i * step;
+  const vs = mkHits.map(r => r[vi]); let lo = Math.min(...vs), hi = Math.max(...vs); const pad = (hi - lo) * .08 || hi * .1; lo = Math.max(0, lo - pad); hi += pad;
+  const y = v => T + (1 - (v - lo) / (hi - lo)) * (B - T), qt = (a, p) => { const k = (a.length - 1) * p, f = Math.floor(k); return a[f] + (a[Math.min(f + 1, a.length - 1)] - a[f]) * (k - f); };
+  const fmt = v => mkSel.m === 'unit' ? v.toFixed(1) : Math.round(v).toLocaleString();
+  let g = [0, .5, 1].map(f => lo + f * (hi - lo)).map(v => `<line x1="${L}" x2="${W - R}" y1="${y(v)}" y2="${y(v)}" stroke="#e6e8ec"/><text x="${L - 6}" y="${y(v) + 4}" text-anchor="end" font-size="10" fill="#7a8699">${mkSel.m === 'unit' ? v.toFixed(0) : Math.round(v)}</text>`).join('');
+  const stat = {};
+  ys.forEach((yr, i) => {
+    const rs = mkHits.map((r, j) => [r, j]).filter(([r]) => Math.floor(r[0] / 100) === yr), a = rs.map(([r]) => r[vi]).sort((p, q) => p - q), n = a.length;
+    g += `<text x="${x(i)}" y="${H - 18}" text-anchor="middle" font-size="10" fill="#7a8699">${yr}</text><text x="${x(i)}" y="${H - 5}" text-anchor="middle" font-size="9" fill="#7a8699">${n} 筆</text>`;
+    if (!n) return;
+    const q1 = qt(a, .25), md = qt(a, .5), q3 = qt(a, .75), iq = q3 - q1, wl = a.find(v => v >= q1 - 1.5 * iq), wh = [...a].reverse().find(v => v <= q3 + 1.5 * iq), bw = 26;
+    stat[yr] = {n, md, q1, q3};
+    if (n >= 5) g += `<line x1="${x(i)}" x2="${x(i)}" y1="${y(wh)}" y2="${y(q3)}" stroke="#64748b"/><line x1="${x(i)}" x2="${x(i)}" y1="${y(q1)}" y2="${y(wl)}" stroke="#64748b"/>`
+      + [wl, wh].map(v => `<line x1="${x(i) - 6}" x2="${x(i) + 6}" y1="${y(v)}" y2="${y(v)}" stroke="#64748b"/>`).join('')
+      + `<rect x="${x(i) - bw / 2}" y="${y(q3)}" width="${bw}" height="${Math.max(1, y(q1) - y(q3))}" rx="3" fill="#e2e8f0" fill-opacity=".7" stroke="#64748b"/>`
+      + `<line x1="${x(i) - bw / 2}" x2="${x(i) + bw / 2}" y1="${y(md)}" y2="${y(md)}" stroke="#0f172a" stroke-width="2"/>`;
+    g += rs.map(([r, j], k) => { const out = n >= 5 && (r[vi] < wl || r[vi] > wh), cx = x(i) + ((k * .618) % 1 - .5) * 20;
+      return `<circle cx="${cx.toFixed(1)}" cy="${y(r[vi]).toFixed(1)}" r="${out ? 4.5 : 3.5}" fill="${MK_COL[MK_SEG1[r[3]]]}" fill-opacity="${out ? 1 : .8}" stroke="${out ? '#0f172a' : '#fff'}" stroke-width="${out ? 1.5 : 1}"/>`
+        + `<circle class="dot" data-j="${j}" cx="${cx.toFixed(1)}" cy="${y(r[vi]).toFixed(1)}" r="9" fill="transparent"/>`; }).join('');
+  });
+  return `<h3>「${esc(q)}」${tn[mkSel.t[0]]} ${mkHits.length} 筆</h3>
+    <div class="mk-lgd">${Object.entries(MK_SEG).map(([k, l]) => `<span><i style="background:${MK_COL[k]};height:8px;width:8px;border-radius:50%"></i>${l}</span>`).join('')}</div>
+    <p class="mk-note" style="margin:2px 0">盒子＝中間一半的成交、粗線＝中位數、鬚外黑框點＝極端值・一年不到 5 筆只畫點</p>
+    <svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(q)} 歷年${mkSel.m === 'unit' ? '每坪單價' : '總價'}盒鬚圖">${g}</svg>
+    <div class="mk-tip">點圖上的點看是哪一間</div>
+    <table class="mk-tbl"><tr><th>年</th><th>筆</th><th>中位數</th><th>中間一半</th></tr>
+      ${ys.filter(yr => stat[yr]).map(yr => `<tr><td>${yr}</td><td>${stat[yr].n}</td><td>${fmt(stat[yr].md)}</td><td>${fmt(stat[yr].q1)}–${fmt(stat[yr].q3)}</td></tr>`).join('')}</table>
+    <p class="mk-note" style="margin-top:4px">單位：${u.trim()}・比對門牌地址文字，周邊不同路名的不會算進來</p>`;
 }
 $('#mktOverlay').addEventListener('click', e => {
   if (e.target === e.currentTarget || e.target.closest('[data-close]')) return e.currentTarget.classList.remove('show');
   const b = e.target.closest('.seg button');
   if (b){ mkSel[b.dataset.k] = b.dataset.v; if (b.dataset.k === 't') safeSet('tainan_mk_t', b.dataset.v); return renderMkt(); }
   const r = e.target.closest('.mk-row');
-  if (r){ mkSel.open = mkSel.open === r.dataset.d ? null : r.dataset.d; return renderMkt(); }
+  if (r){ mkSel.open = mkSel.open === r.dataset.d ? null : r.dataset.d; mkSel.q = ''; return renderMkt(); }
+  const dot = e.target.closest('.dot');
+  if (dot){
+    const [ym, addr, , sg, age, ping, total, unit] = mkHits[dot.dataset.j];
+    dot.closest('.mk-box').querySelector('.mk-tip').textContent = `${Math.floor(ym / 100)}-${String(ym % 100).padStart(2, '0')} ${addr}・${MK_SEG[MK_SEG1[sg]]}${age != null ? `（${age} 年）` : ''}・${ping} 坪・總價 ${total.toLocaleString()} 萬・${unit} 萬/坪`;
+  }
   const h = e.target.closest('.hit');
   if (h){
     const d = h.closest('.mk-det').dataset.d, yr = h.dataset.y, u = mkSel.m === 'unit' ? ' 萬/坪' : ' 萬';
     const part = (k, l) => { const v = mkSeries(d, mkSel.t, k)[yr]; return v ? `${l} ${mkSel.m === 'unit' ? v.unit.toFixed(1) : v.total.toLocaleString()}${u}（${v.n} 筆）` : `${l} 無成交`; };
     h.closest('.mk-det').querySelector('.mk-tip').textContent = `${yr} 年：` + Object.entries(MK_SEG).map(([k, l]) => part(k, l)).join('・');
   }
+});
+$('#mktOverlay').addEventListener('submit', async e => {
+  e.preventDefault();
+  const det = e.target.closest('.mk-det'), d = det.dataset.d;
+  mkSel.q = mkNorm(e.target.q.value); e.target.q.blur();
+  det.querySelector('.mk-box').innerHTML = mkSel.q ? await mkSearch(d) : '';
 });
 $('#btnMkt').onclick = openMkt; $('#btnMktM').onclick = openMkt;
 

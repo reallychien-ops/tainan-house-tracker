@@ -19,11 +19,13 @@ import json
 import glob
 import datetime
 import statistics
+import unicodedata
 import urllib.request
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 RAW = os.path.join(BASE_DIR, "lvr_raw")
 OUT = os.path.join(BASE_DIR, "market.json")
+DEALS = os.path.join(BASE_DIR, "deals")  # 每區一檔逐筆成交，App 行情頁搜路名畫盒鬚圖用
 URL = "https://plvr.land.moi.gov.tw/DownloadSeason?season={}&fileName=D_lvr_land_A.csv"
 FIRST_YEAR = 2021
 CHG_MIN_N = 20
@@ -73,6 +75,7 @@ def load_rows():
 def build():
     groups = {}   # (district, year, type, new|mid|old) → {"unit": [], "total": []}
     seen = set()
+    deals = {}    # district → [[年月, 門牌, 類型, 屋齡段, 屋齡, 坪, 總價萬, 單價]]
     for x in load_rows():
         t = TYPES.get(x["建物型態"])
         if not t or not x["交易標的"].startswith("房地") or x["主要用途"] != "住家用":
@@ -97,13 +100,17 @@ def build():
         if not 3 <= unit <= 150:
             continue
         built = x["建築完成年月"][:-4]
+        age = year - (int(built) + 1911) if built.isdigit() else None
         if "預售屋" in x["備註"]:
             seg = "new"
         elif not built.isdigit():
             continue  # 沒填屋齡分不了段（透天約 1%）
         else:
-            age = year - (int(built) + 1911)
             seg = "new" if age <= 5 else "mid" if age <= 20 else "old"
+        addr = unicodedata.normalize("NFKC", x["土地位置建物門牌"]).replace("臺南市" + x["鄉鎮市區"], "")
+        deals.setdefault(x["鄉鎮市區"], []).append([int(d[:-2]) + 191100, addr, t[0], seg[0],
+                                                  age,
+                                                  round(area_ping, 1), round((total - p_price) / 1e4), round(unit, 1)])
         for k in (year, "y" + str(year)):  # y2021…：留給漲幅的兩段合併用
             g = groups.setdefault((x["鄉鎮市區"], k, t, seg), {"unit": [], "total": []})
             g["unit"].append(unit)
@@ -144,6 +151,10 @@ def build():
     }
     with open(OUT, "w", encoding="utf-8") as f:
         json.dump(data, f, ensure_ascii=False, separators=(",", ":"))
+    os.makedirs(DEALS, exist_ok=True)
+    for dist, rows in deals.items():
+        with open(os.path.join(DEALS, f"{dist}.json"), "w", encoding="utf-8") as f:
+            json.dump(sorted(rows), f, ensure_ascii=False, separators=(",", ":"))
     return data
 
 
