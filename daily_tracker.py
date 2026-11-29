@@ -300,6 +300,7 @@ def run_daily_check(scan_new=True):
         data = json.load(f)
     props, temples = data["properties"], data.get("temples", [])
     changes, checked = [], 0
+    notify = {}  # 要推播的物件 id → 種類（降價／漲價／新增），下架不推
 
     for p in props:
         p.setdefault("added_at", "2026-11-10")
@@ -329,6 +330,7 @@ def run_daily_check(scan_new=True):
             if res.get("unit_price"):
                 p["unit_price"] = res["unit_price"]
             p["price_history"].append({"date": today, "price": new})
+            notify[p["id"]] = word
             changes.append(f"{'📉' if new < old else '📈'} {word} {diff:g} 萬：{p['district_road']} {old:g}→{new:g} 萬")
 
     new_count = 0
@@ -380,6 +382,7 @@ def run_daily_check(scan_new=True):
             })
             known.add(url)
             new_count += 1
+            notify[f"P{n:02d}"] = "新增"
             changes.append(f"🆕 新物件：{ni['addr']} {name} {ni['price']:g} 萬（{ni['age']:g} 年）")
 
         data["radar_seen"] = sorted(seen)
@@ -421,6 +424,14 @@ def run_daily_check(scan_new=True):
     push = subprocess.run(git + ["push", "origin", "main"], capture_output=True, text=True)
     if push.returncode != 0:
         entry["errors"].append(f"git push 失敗：{push.stderr.strip()[:200]}")
+    if notify:
+        kinds = list(notify.values())
+        body = "、".join(f"{k} {kinds.count(k)} 間" for k in ("降價", "漲價", "新增") if k in kinds)
+        try:
+            import push_notify
+            push_notify.send("台南找房有變化", body + "，點開看是哪幾間", list(notify))
+        except Exception as e:
+            entry["errors"].append(f"App 推播失敗：{e}")
     return entry
 
 

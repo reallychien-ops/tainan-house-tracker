@@ -201,6 +201,9 @@ svg.i{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.9;stro
 .log time{font:600 13px var(--num)}
 .log ul{margin:4px 0 0;padding-left:18px;color:var(--ink-2);font-size:13px}
 .log .err{color:var(--up)}
+.push-row{display:flex;align-items:center;gap:8px;padding:10px 12px;margin-bottom:14px;border-radius:12px;background:var(--surface-2);font-size:13px;color:var(--ink-2)}
+.push-row span{flex:1}
+.push-row svg.i{width:17px;height:17px;flex:none}
 .toast{position:fixed;left:50%;bottom:calc(28px + var(--safe-b));transform:translate(-50%,20px);background:var(--ink);color:#fff;padding:10px 16px;border-radius:12px;font-size:13px;box-shadow:var(--sh-3);opacity:0;pointer-events:none;transition:all .2s;z-index:3000}
 .toast.show{opacity:1;transform:translate(-50%,0)}
 
@@ -356,6 +359,13 @@ const FILTERS = [
   {id: 'down', ic: 'i-down', cls: 'c-down', label: '有降價', test: p => !isOff(p) && trend(p) < 0},
   {id: 'off', ic: 'i-archive', label: '已下架／不追蹤', test: p => isOff(p)},
 ];
+// 點推播通知進來：網址帶 ?changes=P12,P106 → 第一顆篩選「這次有變化」只列這幾間（按其他篩選回原本清單）
+const CHG = new Set((new URLSearchParams(location.search).get('changes') || '').split(',').filter(Boolean));
+if (CHG.size){
+  FILTERS.unshift({id: 'chg', ic: 'i-bell', cls: 'c-new', label: '這次有變化', test: p => CHG.has(p.id)});
+  filter = 'chg';
+  history.replaceState(null, '', location.pathname);
+}
 
 function query(p){
   const q = $('#q').value.trim().toLowerCase();
@@ -745,7 +755,7 @@ $('#btnRefresh').onclick = async () => {
 
 /* ---------- change log ---------- */
 function openLog(){
-  $('#logBody').innerHTML = logs.slice(0, 20).map(l => `<div class="log"><time>${esc(l.timestamp)}</time>
+  $('#logBody').innerHTML = pushRow() + logs.slice(0, 20).map(l => `<div class="log"><time>${esc(l.timestamp)}</time>
     <span style="color:var(--muted);font-size:12px"> · 查 ${l.checked_count} 間 · 新 ${l.new_discovered_count} 間</span>
     <ul>${(l.changes || []).slice(0, 80).map(c => `<li>${esc(c)}</li>`).join('')}${(l.errors || []).map(c => `<li class="err">${esc(c)}</li>`).join('')}</ul></div>`).join('') || '<div class="empty">還沒有紀錄</div>';
   $('#logOverlay').classList.add('show');
@@ -753,6 +763,32 @@ function openLog(){
   document.querySelectorAll('.ib .dot').forEach(d => d.hidden = true);
 }
 $('#btnLog').onclick = openLog; $('#btnLogM').onclick = openLog;
+
+/* ---------- 推播：每日巡檢有降價／漲價／新增時通知（push_notify.py 讀 Firebase 上登記的位址） ---------- */
+const VAPID = 'BEn4SZX6J8H0480Gb9mOYpm8wbrIxZTVXP50mgXMLsYWPLyQGH0ImzKecskr8qVXJv3R_4x6-YbiHN_oMwp9nWA';
+const PUSH_DB = 'https://price-tracker-cd800-default-rtdb.asia-southeast1.firebasedatabase.app/tainan_push/subs/';
+const PUSH_K = 'jKiYwfiqHZ0-wITIvxYZ5F-oRdp7fuTu';
+const pushOk = () => 'PushManager' in window && 'Notification' in window;
+function pushRow(){
+  if (!pushOk()) return '';
+  const on = Notification.permission === 'granted' && safeGet('tainan_push_on');
+  return `<div class="push-row">${icon('i-bell')}<span>${on ? '已開啟通知：有降價、漲價、新物件會通知這支手機' : '有降價、漲價、新物件時通知我'}</span>
+    <button class="chip" id="btnPush" aria-pressed="${!!on}">${on ? '重新登記' : '開啟通知'}</button></div>`;
+}
+$('#logBody').addEventListener('click', async e => {
+  if (!e.target.closest('#btnPush')) return;
+  try {
+    if (await Notification.requestPermission() !== 'granted') return toast('通知被封鎖了：到 Chrome 網站設定把通知改成允許');
+    const reg = await navigator.serviceWorker.ready;
+    const key = Uint8Array.from(atob(VAPID.replace(/-/g, '+').replace(/_/g, '/')), c => c.charCodeAt(0));
+    const sub = await reg.pushManager.getSubscription() || await reg.pushManager.subscribe({userVisibleOnly: true, applicationServerKey: key});
+    const hash = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(sub.endpoint));
+    const sid = [...new Uint8Array(hash)].slice(0, 10).map(b => b.toString(16).padStart(2, '0')).join('');
+    const r = await fetch(PUSH_DB + sid + '.json', {method: 'PUT', body: JSON.stringify({sub: JSON.stringify(sub), k: PUSH_K, at: Date.now()})});
+    if (!r.ok) throw new Error('HTTP ' + r.status);
+    safeSet('tainan_push_on', '1'); toast('通知已開啟'); openLog();
+  } catch (err) { toast('開啟通知失敗：' + err.message); }
+});
 $('#logOverlay').addEventListener('click', e => { if (e.target === e.currentTarget || e.target.closest('[data-close]')) e.currentTarget.classList.remove('show'); });
 
 let toastT;
@@ -864,7 +900,7 @@ async function load(fresh){
   Object.entries(layerOn).forEach(([id, on]) => on && setLayer(id, true));
   render();
 }
-load().then(() => { fitAll(); if (isMobile()) setSheet('peek'); });
+load().then(() => { fitAll(); if (isMobile()) setSheet(CHG.size ? 'full' : 'peek'); });
 
 if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js');
 </script>
