@@ -7,8 +7,8 @@ update() 由 daily_tracker 每天呼叫：下一季檔案出來了才下載＋�
 增建／頂加／陽台外推／未登記建物／夾層（坪數不準；只排大樓公寓，老透天大多有增建，排掉樣本少一半又偏）、
 含車位卻沒拆車位價（單價會被灌水）。
 單價＝(總價−車位價)÷(建物坪−車位坪)；透天含土地，所以另外給總價。中位數，各年各類筆數 <10 標參考。
-每類再拆「新屋」（預售屋交屋或屋齡 5 年內）／「中古」：預售大量交屋那年整體中位數會被拉高（永康大樓 2023 年 20→33 萬/坪，
-中古其實 18→20），所以漲幅看中古。
+每類再拆「新屋」（預售屋交屋或屋齡 5 年內）／「二手 5–20 年」／「二手 20 年以上」（沒填建築完成年月的不算）：
+預售大量交屋那年整體中位數會被拉高（永康大樓 2023 年 20→33 萬/坪，二手其實 18→20），所以新舊一定要分開看。
 漲幅＝「最早兩年」對「最近兩年」各自合併算中位數（兩段都要 ≥ CHG_MIN_N 筆）：小區一年才 10 筆，逐年比會被一兩間拉偏（官田 2024 一年 +82%）。
 """
 
@@ -71,7 +71,7 @@ def load_rows():
 
 
 def build():
-    groups = {}   # (district, year, type, new|old) → {"unit": [], "total": []}
+    groups = {}   # (district, year, type, new|mid|old) → {"unit": [], "total": []}
     seen = set()
     for x in load_rows():
         t = TYPES.get(x["建物型態"])
@@ -97,8 +97,13 @@ def build():
         if not 3 <= unit <= 150:
             continue
         built = x["建築完成年月"][:-4]
-        age = year - (int(built) + 1911) if built.isdigit() else 99  # 沒填多半是老屋
-        seg = "new" if "預售屋" in x["備註"] or age <= 5 else "old"
+        if "預售屋" in x["備註"]:
+            seg = "new"
+        elif not built.isdigit():
+            continue  # 沒填屋齡分不了段（透天約 1%）
+        else:
+            age = year - (int(built) + 1911)
+            seg = "new" if age <= 5 else "mid" if age <= 20 else "old"
         for k in (year, "y" + str(year)):  # y2021…：留給漲幅的兩段合併用
             g = groups.setdefault((x["鄉鎮市區"], k, t, seg), {"unit": [], "total": []})
             g["unit"].append(unit)
@@ -131,7 +136,7 @@ def build():
         "last_year_months": f"{int(last[:3]) + 1911} 年只到 {int(last[4]) * 3} 月",
         "years": years,
         "types": {"house": "透天", "elev": "有電梯（大樓＋華廈）", "walkup": "無電梯（公寓）"},
-        "segs": {"old": "中古（屋齡 5 年以上）", "new": "新屋（預售交屋／5 年內）"},
+        "segs": {"new": "新屋（預售交屋／5 年內）", "mid": "二手 5–20 年", "old": "二手 20 年以上"},
         "min_n": 10,
         "chg_min_n": CHG_MIN_N,
         "periods": periods,

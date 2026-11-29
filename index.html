@@ -216,7 +216,7 @@ svg.i{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.9;stro
 .mk-row svg{width:100%;height:26px}
 .mk-det{padding:8px 0 14px;border-bottom:1px solid var(--line)}
 .mk-det svg{width:100%;height:190px;display:block}
-.mk-lgd{display:flex;gap:14px;font-size:12px;color:var(--ink-2);margin:4px 0}
+.mk-lgd{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:12px;color:var(--ink-2);margin:4px 0}
 .mk-lgd i{display:inline-block;width:14px;height:3px;border-radius:2px;vertical-align:middle;margin-right:5px}
 .mk-tbl{width:100%;border-collapse:collapse;font-size:12px;margin-top:6px}
 .mk-tbl td,.mk-tbl th{padding:3px 4px;text-align:right;border-bottom:1px solid var(--line);font-family:var(--num)}
@@ -796,9 +796,10 @@ function openLog(){
 }
 $('#btnLog').onclick = openLog; $('#btnLogM').onclick = openLog;
 
-/* ---------- 各區行情（build_market.py 每季算好 market.json）：中古／新屋分開，漲幅＝最早兩年對最近兩年合併的中位數（兩段都要 ≥ chg_min_n 筆，小區逐年比會被一兩間拉偏） ---------- */
-let mkt = null, mkSel = {t: safeGet('tainan_mk_t') || 'house', seg: 'old', m: 'unit', open: null};
-const MK_COL = {old: '#2563eb', new: '#d97706'};
+/* ---------- 各區行情（build_market.py 每季算好 market.json）：新屋／二手 5–20 年／二手 20 年以上分開，漲幅＝最早兩年對最近兩年合併的中位數（兩段都要 ≥ chg_min_n 筆，小區逐年比會被一兩間拉偏） ---------- */
+let mkt = null, mkSel = {t: safeGet('tainan_mk_t') || 'house', seg: 'mid', m: 'unit', open: null};
+const MK_COL = {new: '#d97706', mid: '#2563eb', old: '#db2777'};
+const MK_SEG = {new: '新屋', mid: '二手 5–20 年', old: '二手 20 年+'};
 async function openMkt(){
   $('#mktOverlay').classList.add('show');
   if (!mkt){
@@ -824,8 +825,8 @@ function spark(ser){
 const mkFmt = v => mkSel.m === 'unit' ? `${v.toFixed(1)}<small> 萬/坪</small>` : `${Math.round(v).toLocaleString()}<small> 萬</small>`;
 function renderMkt(){
   const seg = (k, opts) => `<div class="seg">${Object.entries(opts).map(([v, l]) => `<button data-k="${k}" data-v="${v}" aria-pressed="${mkSel[k] === v}">${l}</button>`).join('')}</div>`;
-  $('#mkCtl').innerHTML = seg('t', {house: '透天', elev: '有電梯', walkup: '無電梯'}) + seg('seg', {old: '中古', new: '新屋'}) + seg('m', {unit: '每坪單價', total: '總價'});
-  $('#mkNote').textContent = `價格＝${mkP('to')} 年成交中位數，漲幅＝跟 ${mkP('from')} 年比（兩段都要 ${mkt.chg_min_n} 筆以上才排名）・中古＝屋齡 5 年以上，新屋＝預售交屋或 5 年內・車位已扣掉${mkSel.t === 'house' ? '・透天含土地，看總價較準' : ''}・資料：內政部實價登錄 ${mkt.seasons}（${mkt.last_year_months}）`;
+  $('#mkCtl').innerHTML = seg('t', {house: '透天', elev: '有電梯', walkup: '無電梯'}) + seg('seg', MK_SEG) + seg('m', {unit: '每坪單價', total: '總價'});
+  $('#mkNote').textContent = `價格＝${mkP('to')} 年成交中位數，漲幅＝跟 ${mkP('from')} 年比（兩段都要 ${mkt.chg_min_n} 筆以上才排名）・新屋＝預售交屋或屋齡 5 年內，二手依屋齡分 5–20 年、20 年以上・車位已扣掉${mkSel.t === 'house' ? '・透天含土地，看總價較準' : ''}・資料：內政部實價登錄 ${mkt.seasons}（${mkt.last_year_months}）`;
   const rows = Object.keys(mkt.districts).map(d => {
     const ser = mkSeries(d, mkSel.t, mkSel.seg);
     return {d, ser, last: ser.to, ch: mkChange(ser)};
@@ -838,7 +839,7 @@ function renderMkt(){
 }
 function mkDetail(d){
   const W = 320, H = 190, L = 40, R = 10, T = 12, B = 22, ys = mkt.years;
-  const sers = {old: mkSeries(d, mkSel.t, 'old'), new: mkSeries(d, mkSel.t, 'new')};
+  const sers = Object.fromEntries(Object.keys(MK_SEG).map(k => [k, mkSeries(d, mkSel.t, k)]));
   const vs = Object.values(sers).flatMap(s => ys.map(y => (s[y] || {})[mkSel.m]).filter(v => v != null));
   if (!vs.length) return '';
   let lo = Math.min(...vs), hi = Math.max(...vs); const pad = (hi - lo) * .12 || hi * .1; lo = Math.max(0, lo - pad); hi += pad;
@@ -854,11 +855,11 @@ function mkDetail(d){
   g += ys.map((yr, i) => `<rect class="hit" data-y="${yr}" x="${x(i) - (W - L - R) / (ys.length - 1) / 2}" y="0" width="${(W - L - R) / (ys.length - 1)}" height="${H}" fill="transparent"/>`).join('');
   const cell = (s, yr) => s[yr] ? `<span class="${s[yr].n < mkt.min_n ? 'thin' : ''}">${mkSel.m === 'unit' ? s[yr].unit.toFixed(1) : s[yr].total.toLocaleString()}（${s[yr].n}）</span>` : '–';
   return `<div class="mk-det" data-d="${d}">
-    <div class="mk-lgd"><span><i style="background:${MK_COL.old}"></i>中古</span><span><i style="background:${MK_COL.new}"></i>新屋</span><span style="color:var(--muted)">空心點＝筆數少</span></div>
+    <div class="mk-lgd">${Object.entries(MK_SEG).map(([k, l]) => `<span><i style="background:${MK_COL[k]}"></i>${l}</span>`).join('')}<span style="color:var(--muted)">空心點＝筆數少</span></div>
     <svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${d} ${mkt.types[mkSel.t]} 歷年${mkSel.m === 'unit' ? '每坪單價' : '總價'}">${g}</svg>
     <div class="mk-tip">點圖上的年份看數字</div>
-    <table class="mk-tbl"><tr><th>年</th><th>中古（筆）</th><th>新屋（筆）</th></tr>
-      ${ys.map(yr => `<tr><td>${yr}</td><td>${cell(sers.old, yr)}</td><td>${cell(sers.new, yr)}</td></tr>`).join('')}</table></div>`;
+    <table class="mk-tbl"><tr><th>年</th>${Object.values(MK_SEG).map(l => `<th>${l}（筆）</th>`).join('')}</tr>
+      ${ys.map(yr => `<tr><td>${yr}</td>${Object.keys(MK_SEG).map(k => `<td>${cell(sers[k], yr)}</td>`).join('')}</tr>`).join('')}</table></div>`;
 }
 $('#mktOverlay').addEventListener('click', e => {
   if (e.target === e.currentTarget || e.target.closest('[data-close]')) return e.currentTarget.classList.remove('show');
@@ -870,7 +871,7 @@ $('#mktOverlay').addEventListener('click', e => {
   if (h){
     const d = h.closest('.mk-det').dataset.d, yr = h.dataset.y, u = mkSel.m === 'unit' ? ' 萬/坪' : ' 萬';
     const part = (k, l) => { const v = mkSeries(d, mkSel.t, k)[yr]; return v ? `${l} ${mkSel.m === 'unit' ? v.unit.toFixed(1) : v.total.toLocaleString()}${u}（${v.n} 筆）` : `${l} 無成交`; };
-    h.closest('.mk-det').querySelector('.mk-tip').textContent = `${yr} 年：${part('old', '中古')}・${part('new', '新屋')}`;
+    h.closest('.mk-det').querySelector('.mk-tip').textContent = `${yr} 年：` + Object.entries(MK_SEG).map(([k, l]) => part(k, l)).join('・');
   }
 });
 $('#btnMkt').onclick = openMkt; $('#btnMktM').onclick = openMkt;
