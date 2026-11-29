@@ -1,5 +1,5 @@
 // 外殼先用快取（秒開），資料檔一律先抓網路、失敗才用快取（離線也看得到上次的資料）
-const CACHE = 'tainan-house-v9';
+const CACHE = 'tainan-house-v10';
 const SHELL = ['./', 'index.html', 'manifest.webmanifest', 'icons/icon-192.png',
   'https://unpkg.com/leaflet@1.9.4/dist/leaflet.css', 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.js'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL))); self.skipWaiting(); });
@@ -26,7 +26,7 @@ self.addEventListener('fetch', e => {
 self.addEventListener('push', e => {
   const d = e.data ? e.data.json() : {};
   e.waitUntil(self.registration.showNotification(d.title || '台南找房', {
-    body: d.body || '', icon: 'icons/icon-192.png', badge: 'icons/icon-192.png', data: {url: d.url || './'}, tag: 'tainan-daily'}));
+    body: d.body || '', icon: 'icons/icon-192.png', badge: 'icons/badge-96.png', data: {url: d.url || './'}, tag: 'tainan-daily'}));
 });
 self.addEventListener('notificationclick', e => {
   e.notification.close();
