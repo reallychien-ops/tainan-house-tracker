@@ -215,7 +215,7 @@ svg.i{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.9;stro
 .mk-row.thin{color:var(--muted)}
 .mk-row svg{width:100%;height:26px}
 .mk-det{padding:8px 0 14px;border-bottom:1px solid var(--line)}
-.mk-det svg{width:100%;height:190px;display:block}
+.mk-det svg{width:100%;height:auto;aspect-ratio:320/262;display:block}
 .mk-lgd{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:12px;color:var(--ink-2);margin:4px 0}
 .mk-lgd i{display:inline-block;width:14px;height:3px;border-radius:2px;vertical-align:middle;margin-right:5px}
 .mk-tbl{width:100%;border-collapse:collapse;font-size:12px;margin-top:6px}
@@ -838,24 +838,32 @@ function renderMkt(){
       ${mkSel.open === r.d ? mkDetail(r.d) : ''}`).join('') : '<div class="empty">這一類沒有成交資料</div>';
 }
 function mkDetail(d){
-  const W = 320, H = 190, L = 40, R = 10, T = 12, B = 22, ys = mkt.years;
+  // 上半價格線、下半同年份對齊的成交筆數柱（不用第二個 y 軸：兩個刻度疊在一起會被看成量價連動）
+  const W = 320, H = 262, L = 40, R = 10, T = 12, PB = 150, CT = 178, CB = 236, ys = mkt.years;
   const sers = Object.fromEntries(Object.keys(MK_SEG).map(k => [k, mkSeries(d, mkSel.t, k)]));
   const vs = Object.values(sers).flatMap(s => ys.map(y => (s[y] || {})[mkSel.m]).filter(v => v != null));
   if (!vs.length) return '';
   let lo = Math.min(...vs), hi = Math.max(...vs); const pad = (hi - lo) * .12 || hi * .1; lo = Math.max(0, lo - pad); hi += pad;
-  const x = i => L + i * (W - L - R) / (ys.length - 1), y = v => T + (1 - (v - lo) / (hi - lo)) * (H - T - B);
+  const step = (W - L - R - 30) / (ys.length - 1), x = i => L + 15 + i * step, y = v => T + (1 - (v - lo) / (hi - lo)) * (PB - T);
+  const ns = Object.values(sers).flatMap(s => ys.map(yr => (s[yr] || {}).n || 0));
+  const nMax = Math.max(...ns) || 1, nTop = (m => Math.ceil(nMax / m) * m)(Math.pow(10, Math.floor(Math.log10(nMax))) / 2), cy = n => CB - n / nTop * (CB - CT);
   const ticks = [0, .5, 1].map(f => lo + f * (hi - lo));
   let g = ticks.map(v => `<line x1="${L}" x2="${W - R}" y1="${y(v)}" y2="${y(v)}" stroke="#e6e8ec"/><text x="${L - 6}" y="${y(v) + 4}" text-anchor="end" font-size="10" fill="#7a8699">${mkSel.m === 'unit' ? v.toFixed(0) : Math.round(v)}</text>`).join('');
-  g += ys.map((yr, i) => `<text x="${x(i)}" y="${H - 6}" text-anchor="middle" font-size="10" fill="#7a8699">${yr}</text>`).join('');
+  g += ys.map((yr, i) => `<text x="${x(i)}" y="${H - 8}" text-anchor="middle" font-size="10" fill="#7a8699">${yr}</text>`).join('');
+  g += `<text x="${L}" y="${CT - 8}" font-size="10" fill="#7a8699">成交筆數</text>` + [0, nTop].map(n => `<line x1="${L}" x2="${W - R}" y1="${cy(n)}" y2="${cy(n)}" stroke="#e6e8ec"/><text x="${L - 6}" y="${cy(n) + 4}" text-anchor="end" font-size="10" fill="#7a8699">${n}</text>`).join('');
+  const keys = Object.keys(MK_SEG), bw = 9;
+  g += ys.map((yr, i) => keys.map((k, j) => { const n = (sers[k][yr] || {}).n; if (!n) return '';
+    const h = Math.max(1.5, CB - cy(n)), bx = x(i) + (j - 1) * (bw + 2) - bw / 2;
+    return `<path d="M${bx},${CB}V${CB - h + Math.min(2, h)}q0,-2 2,-2h${bw - 4}q2,0 2,2V${CB}Z" fill="${MK_COL[k]}"${n < mkt.min_n ? ' fill-opacity=".35"' : ''}/>`; }).join('')).join('');
   Object.entries(sers).forEach(([k, s]) => {
     const pts = ys.map((yr, i) => s[yr] ? [x(i), y(s[yr][mkSel.m]), s[yr].n] : null).filter(Boolean);
     if (pts.length > 1) g += `<polyline points="${pts.map(p => p.slice(0, 2).join(',')).join(' ')}" fill="none" stroke="${MK_COL[k]}" stroke-width="2" stroke-linejoin="round"/>`;
     g += pts.map(p => `<circle cx="${p[0]}" cy="${p[1]}" r="4" fill="${p[2] >= mkt.min_n ? MK_COL[k] : '#fff'}" stroke="${MK_COL[k]}" stroke-width="2"/>`).join('');
   });
-  g += ys.map((yr, i) => `<rect class="hit" data-y="${yr}" x="${x(i) - (W - L - R) / (ys.length - 1) / 2}" y="0" width="${(W - L - R) / (ys.length - 1)}" height="${H}" fill="transparent"/>`).join('');
+  g += ys.map((yr, i) => `<rect class="hit" data-y="${yr}" x="${x(i) - step / 2}" y="0" width="${step}" height="${H}" fill="transparent"/>`).join('');
   const cell = (s, yr) => s[yr] ? `<span class="${s[yr].n < mkt.min_n ? 'thin' : ''}">${mkSel.m === 'unit' ? s[yr].unit.toFixed(1) : s[yr].total.toLocaleString()}（${s[yr].n}）</span>` : '–';
   return `<div class="mk-det" data-d="${d}">
-    <div class="mk-lgd">${Object.entries(MK_SEG).map(([k, l]) => `<span><i style="background:${MK_COL[k]}"></i>${l}</span>`).join('')}<span style="color:var(--muted)">空心點＝筆數少</span></div>
+    <div class="mk-lgd">${Object.entries(MK_SEG).map(([k, l]) => `<span><i style="background:${MK_COL[k]}"></i>${l}</span>`).join('')}<span style="color:var(--muted)">空心點／淡色柱＝筆數少</span></div>
     <svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${d} ${mkt.types[mkSel.t]} 歷年${mkSel.m === 'unit' ? '每坪單價' : '總價'}">${g}</svg>
     <div class="mk-tip">點圖上的年份看數字</div>
     <table class="mk-tbl"><tr><th>年</th>${Object.values(MK_SEG).map(l => `<th>${l}（筆）</th>`).join('')}</tr>
