@@ -3,3 +3,4 @@ __pycache__/
 *.log
 .playwright-cli/
 .firebase/
+lvr_raw/

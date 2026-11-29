@@ -201,6 +201,29 @@ svg.i{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.9;stro
 .log time{font:600 13px var(--num)}
 .log ul{margin:4px 0 0;padding-left:18px;color:var(--ink-2);font-size:13px}
 .log .err{color:var(--up)}
+.modal.mkt{max-height:92vh}
+.mk-ctl{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:6px}
+.mk-ctl .seg{display:flex;background:var(--surface-2);border:1px solid var(--line);border-radius:10px;padding:2px}
+.mk-ctl .seg button{border:0;background:none;padding:5px 10px;border-radius:8px;font:inherit;font-size:13px;color:var(--ink-2)}
+.mk-ctl .seg button[aria-pressed=true]{background:var(--ink);color:#fff}
+.mk-note{margin:0 0 8px;font-size:12px;color:var(--muted)}
+.mk-row{display:grid;grid-template-columns:64px 1fr 76px 64px;align-items:center;gap:8px;width:100%;padding:9px 4px;border:0;border-bottom:1px solid var(--line);background:none;font:inherit;text-align:left;color:var(--ink)}
+.mk-row b{font-weight:600;font-size:14px}
+.mk-row .v{font:600 14px var(--num);text-align:right}
+.mk-row .v small{font:400 11px var(--num);color:var(--muted)}
+.mk-row .c{font:600 13px var(--num);text-align:right}
+.mk-row.thin{color:var(--muted)}
+.mk-row svg{width:100%;height:26px}
+.mk-det{padding:8px 0 14px;border-bottom:1px solid var(--line)}
+.mk-det svg{width:100%;height:190px;display:block}
+.mk-lgd{display:flex;gap:14px;font-size:12px;color:var(--ink-2);margin:4px 0}
+.mk-lgd i{display:inline-block;width:14px;height:3px;border-radius:2px;vertical-align:middle;margin-right:5px}
+.mk-tbl{width:100%;border-collapse:collapse;font-size:12px;margin-top:6px}
+.mk-tbl td,.mk-tbl th{padding:3px 4px;text-align:right;border-bottom:1px solid var(--line);font-family:var(--num)}
+.mk-tbl th{color:var(--muted);font-weight:500}
+.mk-tbl td:first-child,.mk-tbl th:first-child{text-align:left}
+.mk-tbl .thin{color:var(--muted)}
+.mk-tip{font-size:12px;color:var(--ink-2);min-height:18px}
 .push-row{display:flex;align-items:center;gap:8px;padding:10px 12px;margin-bottom:14px;border-radius:12px;background:var(--surface-2);font-size:13px;color:var(--ink-2)}
 .push-row span{flex:1}
 .push-row svg.i{width:17px;height:17px;flex:none}
@@ -239,6 +262,7 @@ svg.i{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.9;stro
   <symbol id="i-star" viewBox="0 0 24 24"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9Z"/></symbol>
   <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5 18 18M6 18l2.5-2.5M15.5 8.5 18 6"/></symbol>
   <symbol id="i-down" viewBox="0 0 24 24"><path d="m3 7 7 7 4-4 7 7"/><path d="M15 17h6v-6"/></symbol>
+  <symbol id="i-chart" viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="m7 15 4-4 3 3 5-6"/></symbol>
   <symbol id="i-up" viewBox="0 0 24 24"><path d="m3 17 7-7 4 4 7-7"/><path d="M15 7h6v6"/></symbol>
   <symbol id="i-archive" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="5" rx="1.5"/><path d="M5 9v9a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V9M10 13h4"/></symbol>
   <symbol id="i-layers" viewBox="0 0 24 24"><path d="m12 3 9 5-9 5-9-5Z"/><path d="m3 13 9 5 9-5"/></symbol>
@@ -278,6 +302,7 @@ svg.i{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.9;stro
         <img src="icons/icon-192.png" alt="">
         <h1>台南找房<small id="updated">—</small></h1>
         <span class="sp"></span>
+        <button class="ib" id="btnMkt" title="各區行情" aria-label="各區行情"><svg class="i"><use href="#i-chart"/></svg></button>
         <button class="ib" id="btnLog" title="最近變動" aria-label="最近變動"><svg class="i"><use href="#i-bell"/></svg><span class="dot" hidden></span></button>
       </div>
       <label class="search"><svg class="i"><use href="#i-search"/></svg><input id="q" type="search" placeholder="路名、社區、地標（台南車站、奇美…）" autocomplete="off"></label>
@@ -297,6 +322,7 @@ svg.i{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.9;stro
     <div class="mtop">
       <img src="icons/icon-192.png" alt="">
       <div class="t">台南找房<small id="updatedM">—</small></div>
+      <button class="ib" id="btnMktM" title="各區行情" aria-label="各區行情"><svg class="i"><use href="#i-chart"/></svg></button>
       <button class="ib" id="btnLogM" title="最近變動" aria-label="最近變動"><svg class="i"><use href="#i-bell"/></svg><span class="dot" hidden></span></button>
     </div>
     <div class="fabs">
@@ -311,6 +337,12 @@ svg.i{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.9;stro
   </main>
 </div>
 
+<div class="overlay" id="mktOverlay"><div class="modal mkt" role="dialog" aria-label="各區行情">
+  <header><svg class="i"><use href="#i-chart"/></svg><h2>台南各區行情（實價登錄）</h2><button class="ib" data-close title="關閉" aria-label="關閉"><svg class="i"><use href="#i-x"/></svg></button></header>
+  <div class="mk-ctl" id="mkCtl"></div>
+  <p class="mk-note" id="mkNote"></p>
+  <div id="mkList"></div>
+</div></div>
 <div class="overlay" id="logOverlay"><div class="modal" role="dialog" aria-label="最近變動">
   <header><svg class="i"><use href="#i-bell"/></svg><h2>每日巡檢紀錄</h2><button class="ib" data-close title="關閉" aria-label="關閉"><svg class="i"><use href="#i-x"/></svg></button></header>
   <div id="logBody"></div>
@@ -763,6 +795,85 @@ function openLog(){
   document.querySelectorAll('.ib .dot').forEach(d => d.hidden = true);
 }
 $('#btnLog').onclick = openLog; $('#btnLogM').onclick = openLog;
+
+/* ---------- 各區行情（build_market.py 每季算好 market.json）：中古／新屋分開，漲幅＝最早兩年對最近兩年合併的中位數（兩段都要 ≥ chg_min_n 筆，小區逐年比會被一兩間拉偏） ---------- */
+let mkt = null, mkSel = {t: safeGet('tainan_mk_t') || 'house', seg: 'old', m: 'unit', open: null};
+const MK_COL = {old: '#2563eb', new: '#d97706'};
+async function openMkt(){
+  $('#mktOverlay').classList.add('show');
+  if (!mkt){
+    $('#mkList').innerHTML = '<div class="empty">載入中…</div>';
+    try { mkt = await fetch(DATA_BASE + 'market.json', {cache: 'no-cache'}).then(r => r.json()); }
+    catch (e) { $('#mkList').innerHTML = '<div class="empty">行情資料讀取失敗</div>'; return; }
+  }
+  renderMkt();
+}
+const mkSeries = (d, t, seg) => ((mkt.districts[d] || {})[t] || {})[seg] || {};
+function mkChange(ser){
+  if (!ser.from || !ser.to || ser.from.n < mkt.chg_min_n || ser.to.n < mkt.chg_min_n) return null;
+  return (ser.to[mkSel.m] / ser.from[mkSel.m] - 1) * 100;
+}
+const mkP = k => mkt.periods[k].map(y => String(y).slice(2)).join('–');
+function spark(ser){
+  const pts = mkt.years.map((y, i) => [i, (ser[y] || {})[mkSel.m]]).filter(p => p[1] != null);
+  if (pts.length < 2) return '';
+  const vs = pts.map(p => p[1]), lo = Math.min(...vs), hi = Math.max(...vs) || 1, n = mkt.years.length - 1;
+  const xy = pts.map(([i, v]) => `${(i / n * 96 + 2).toFixed(1)},${(22 - (v - lo) / ((hi - lo) || 1) * 18).toFixed(1)}`).join(' ');
+  return `<svg viewBox="0 0 100 26" preserveAspectRatio="none"><polyline points="${xy}" fill="none" stroke="${MK_COL[mkSel.seg]}" stroke-width="2" vector-effect="non-scaling-stroke" stroke-linejoin="round" stroke-linecap="round"/></svg>`;
+}
+const mkFmt = v => mkSel.m === 'unit' ? `${v.toFixed(1)}<small> 萬/坪</small>` : `${Math.round(v).toLocaleString()}<small> 萬</small>`;
+function renderMkt(){
+  const seg = (k, opts) => `<div class="seg">${Object.entries(opts).map(([v, l]) => `<button data-k="${k}" data-v="${v}" aria-pressed="${mkSel[k] === v}">${l}</button>`).join('')}</div>`;
+  $('#mkCtl').innerHTML = seg('t', {house: '透天', elev: '有電梯', walkup: '無電梯'}) + seg('seg', {old: '中古', new: '新屋'}) + seg('m', {unit: '每坪單價', total: '總價'});
+  $('#mkNote').textContent = `價格＝${mkP('to')} 年成交中位數，漲幅＝跟 ${mkP('from')} 年比（兩段都要 ${mkt.chg_min_n} 筆以上才排名）・中古＝屋齡 5 年以上，新屋＝預售交屋或 5 年內・車位已扣掉${mkSel.t === 'house' ? '・透天含土地，看總價較準' : ''}・資料：內政部實價登錄 ${mkt.seasons}（${mkt.last_year_months}）`;
+  const rows = Object.keys(mkt.districts).map(d => {
+    const ser = mkSeries(d, mkSel.t, mkSel.seg);
+    return {d, ser, last: ser.to, ch: mkChange(ser)};
+  }).filter(r => r.last).sort((a, b) => (b.ch ?? -1e9) - (a.ch ?? -1e9));
+  $('#mkList').innerHTML = rows.length ? rows.map(r => `<button class="mk-row${r.ch != null ? '' : ' thin'}" data-d="${r.d}">
+      <b>${r.d.replace(/區$/, '')}</b>${spark(r.ser)}
+      <span class="v" title="${mkP('to')} 年 ${r.last.n} 筆">${mkFmt(r.last[mkSel.m])}</span>
+      <span class="c">${r.ch != null ? `${r.ch >= 0 ? '▲' : '▼'}${Math.abs(r.ch).toFixed(0)}%` : '樣本少'}</span></button>
+      ${mkSel.open === r.d ? mkDetail(r.d) : ''}`).join('') : '<div class="empty">這一類沒有成交資料</div>';
+}
+function mkDetail(d){
+  const W = 320, H = 190, L = 40, R = 10, T = 12, B = 22, ys = mkt.years;
+  const sers = {old: mkSeries(d, mkSel.t, 'old'), new: mkSeries(d, mkSel.t, 'new')};
+  const vs = Object.values(sers).flatMap(s => ys.map(y => (s[y] || {})[mkSel.m]).filter(v => v != null));
+  if (!vs.length) return '';
+  let lo = Math.min(...vs), hi = Math.max(...vs); const pad = (hi - lo) * .12 || hi * .1; lo = Math.max(0, lo - pad); hi += pad;
+  const x = i => L + i * (W - L - R) / (ys.length - 1), y = v => T + (1 - (v - lo) / (hi - lo)) * (H - T - B);
+  const ticks = [0, .5, 1].map(f => lo + f * (hi - lo));
+  let g = ticks.map(v => `<line x1="${L}" x2="${W - R}" y1="${y(v)}" y2="${y(v)}" stroke="#e6e8ec"/><text x="${L - 6}" y="${y(v) + 4}" text-anchor="end" font-size="10" fill="#7a8699">${mkSel.m === 'unit' ? v.toFixed(0) : Math.round(v)}</text>`).join('');
+  g += ys.map((yr, i) => `<text x="${x(i)}" y="${H - 6}" text-anchor="middle" font-size="10" fill="#7a8699">${yr}</text>`).join('');
+  Object.entries(sers).forEach(([k, s]) => {
+    const pts = ys.map((yr, i) => s[yr] ? [x(i), y(s[yr][mkSel.m]), s[yr].n] : null).filter(Boolean);
+    if (pts.length > 1) g += `<polyline points="${pts.map(p => p.slice(0, 2).join(',')).join(' ')}" fill="none" stroke="${MK_COL[k]}" stroke-width="2" stroke-linejoin="round"/>`;
+    g += pts.map(p => `<circle cx="${p[0]}" cy="${p[1]}" r="4" fill="${p[2] >= mkt.min_n ? MK_COL[k] : '#fff'}" stroke="${MK_COL[k]}" stroke-width="2"/>`).join('');
+  });
+  g += ys.map((yr, i) => `<rect class="hit" data-y="${yr}" x="${x(i) - (W - L - R) / (ys.length - 1) / 2}" y="0" width="${(W - L - R) / (ys.length - 1)}" height="${H}" fill="transparent"/>`).join('');
+  const cell = (s, yr) => s[yr] ? `<span class="${s[yr].n < mkt.min_n ? 'thin' : ''}">${mkSel.m === 'unit' ? s[yr].unit.toFixed(1) : s[yr].total.toLocaleString()}（${s[yr].n}）</span>` : '–';
+  return `<div class="mk-det" data-d="${d}">
+    <div class="mk-lgd"><span><i style="background:${MK_COL.old}"></i>中古</span><span><i style="background:${MK_COL.new}"></i>新屋</span><span style="color:var(--muted)">空心點＝筆數少</span></div>
+    <svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${d} ${mkt.types[mkSel.t]} 歷年${mkSel.m === 'unit' ? '每坪單價' : '總價'}">${g}</svg>
+    <div class="mk-tip">點圖上的年份看數字</div>
+    <table class="mk-tbl"><tr><th>年</th><th>中古（筆）</th><th>新屋（筆）</th></tr>
+      ${ys.map(yr => `<tr><td>${yr}</td><td>${cell(sers.old, yr)}</td><td>${cell(sers.new, yr)}</td></tr>`).join('')}</table></div>`;
+}
+$('#mktOverlay').addEventListener('click', e => {
+  if (e.target === e.currentTarget || e.target.closest('[data-close]')) return e.currentTarget.classList.remove('show');
+  const b = e.target.closest('.seg button');
+  if (b){ mkSel[b.dataset.k] = b.dataset.v; if (b.dataset.k === 't') safeSet('tainan_mk_t', b.dataset.v); return renderMkt(); }
+  const r = e.target.closest('.mk-row');
+  if (r){ mkSel.open = mkSel.open === r.dataset.d ? null : r.dataset.d; return renderMkt(); }
+  const h = e.target.closest('.hit');
+  if (h){
+    const d = h.closest('.mk-det').dataset.d, yr = h.dataset.y, u = mkSel.m === 'unit' ? ' 萬/坪' : ' 萬';
+    const part = (k, l) => { const v = mkSeries(d, mkSel.t, k)[yr]; return v ? `${l} ${mkSel.m === 'unit' ? v.unit.toFixed(1) : v.total.toLocaleString()}${u}（${v.n} 筆）` : `${l} 無成交`; };
+    h.closest('.mk-det').querySelector('.mk-tip').textContent = `${yr} 年：${part('old', '中古')}・${part('new', '新屋')}`;
+  }
+});
+$('#btnMkt').onclick = openMkt; $('#btnMktM').onclick = openMkt;
 
 /* ---------- 推播：每日巡檢有降價／漲價／新增時通知（push_notify.py 讀 Firebase 上登記的位址） ---------- */
 const VAPID = 'BEn4SZX6J8H0480Gb9mOYpm8wbrIxZTVXP50mgXMLsYWPLyQGH0ImzKecskr8qVXJv3R_4x6-YbiHN_oMwp9nWA';

@@ -408,6 +408,14 @@ def run_daily_check(scan_new=True):
     except Exception as e:
         errors.append(f"試算表同步失敗：{e}")
 
+    try:  # 實價登錄有新一季才下載＋重算 market.json（App 行情頁）
+        import build_market
+        got = build_market.update()
+        if got:
+            changes.append(f"📊 實價登錄新資料 {'、'.join(got)}，行情頁已更新")
+    except Exception as e:
+        errors.append(f"實價登錄行情更新失敗：{e}")
+
     entry = {"timestamp": now_str, "checked_count": checked, "new_discovered_count": new_count,
              "changes": changes or ["✅ 全部持平"], "errors": errors}
     logs = []
@@ -419,7 +427,7 @@ def run_daily_check(scan_new=True):
         json.dump(logs[:60], f, ensure_ascii=False, indent=2)
 
     git = ["git", "-C", BASE_DIR]
-    subprocess.run(git + ["add", "properties.json", "daily_check_log.json"], capture_output=True)
+    subprocess.run(git + ["add", "properties.json", "daily_check_log.json", "market.json"], capture_output=True)
     subprocess.run(git + ["commit", "-m", f"Daily check {now_str}"], capture_output=True)
     push = subprocess.run(git + ["push", "origin", "main"], capture_output=True, text=True)
     if push.returncode != 0:
