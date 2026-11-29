@@ -1,5 +1,14 @@
 [
   {
+    "timestamp": "2026-11-29 09:00",
+    "checked_count": 97,
+    "new_discovered_count": 0,
+    "changes": [
+      "📉 降價 100 萬：安南區環館北路 1698→1598 萬"
+    ],
+    "errors": []
+  },
+  {
     "timestamp": "2026-11-28 09:00",
     "checked_count": 96,
     "new_discovered_count": 1,
