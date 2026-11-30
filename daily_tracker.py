@@ -437,7 +437,7 @@ def run_daily_check(scan_new=True):
         body = "、".join(f"{k} {kinds.count(k)} 間" for k in ("降價", "漲價", "新增") if k in kinds)
         try:
             import push_notify
-            push_notify.send("台南找房有變化", body + "，點開看是哪幾間", list(notify))
+            entry["pushed"] = push_notify.send("台南找房有變化", body + "，點開看是哪幾間", list(notify))  # 送出的裝置數，0＝沒有手機登記
         except Exception as e:
             entry["errors"].append(f"App 推播失敗：{e}")
     return entry

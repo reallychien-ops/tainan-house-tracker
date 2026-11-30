@@ -36,7 +36,8 @@ def send(title, body, ids):
     for sid, s in subs.items():
         try:
             webpush(json.loads(s["sub"]), payload, vapid_private_key=VAPID_KEY,
-                    vapid_claims={"sub": "mailto:noreply@tainan-house.web.app"}, ttl=86400)
+                    vapid_claims={"sub": "mailto:noreply@tainan-house.web.app"}, ttl=86400,
+                    headers={"Urgency": "high"})  # 沒設的話 FCM 用一般優先，手機省電休眠時會延後或丟掉
             ok += 1
         except WebPushException as e:
             if e.response is not None and e.response.status_code in (404, 410):
