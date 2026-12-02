@@ -1,5 +1,17 @@
 [
   {
+    "timestamp": "2026-12-02 09:00",
+    "checked_count": 95,
+    "new_discovered_count": 1,
+    "changes": [
+      "❌ 已下架：安南區公學路四段（安南十二佃獨門獨院傳統格局三套房車墅）",
+      "🆕 新物件：台南市善化區茄拔 南科人的最愛大面寬、大地坪輕屋齡車墅 1580 萬（12 年）"
+    ],
+    "errors": [
+      "P55 查價失敗：永慶頁面讀不到價格"
+    ]
+  },
+  {
     "timestamp": "2026-12-01 09:00",
     "checked_count": 98,
     "new_discovered_count": 1,
