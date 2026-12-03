@@ -1,5 +1,14 @@
 [
   {
+    "timestamp": "2026-12-03 09:00",
+    "checked_count": 96,
+    "new_discovered_count": 0,
+    "changes": [
+      "📉 降價 50 萬：仁德區土庫三街 1860→1810 萬"
+    ],
+    "errors": []
+  },
+  {
     "timestamp": "2026-12-02 09:00",
     "checked_count": 95,
     "new_discovered_count": 1,
