@@ -1,5 +1,14 @@
 [
   {
+    "timestamp": "2026-12-04 09:00",
+    "checked_count": 96,
+    "new_discovered_count": 0,
+    "changes": [
+      "✅ 全部持平"
+    ],
+    "errors": []
+  },
+  {
     "timestamp": "2026-12-03 09:00",
     "checked_count": 96,
     "new_discovered_count": 0,
