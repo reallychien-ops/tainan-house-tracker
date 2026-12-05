@@ -1,5 +1,16 @@
 [
   {
+    "timestamp": "2026-12-05 09:00",
+    "checked_count": 95,
+    "new_discovered_count": 0,
+    "changes": [
+      "❌ 已下架：永康區廣興街（永康西勢面寬雙車溫馨傳統美車墅讚!!）"
+    ],
+    "errors": [
+      "P03 查價失敗：Failed to perform, curl: (7) Failed to connect to www.rakuya.com.tw:443 after 13158 ms: Could not connect to server. See https://curl.se/libcurl/c/libcurl-errors.html first for more details."
+    ]
+  },
+  {
     "timestamp": "2026-12-04 09:00",
     "checked_count": 96,
     "new_discovered_count": 0,
