@@ -1,5 +1,14 @@
 [
   {
+    "timestamp": "2026-12-09 09:00",
+    "checked_count": 92,
+    "new_discovered_count": 1,
+    "changes": [
+      "🆕 新物件：台南市仁德區上崙一街 仁德傳統邊間三面採光稀有甕仔地車墅 1686 萬（9.6 年）"
+    ],
+    "errors": []
+  },
+  {
     "timestamp": "2026-12-08 09:00",
     "checked_count": 95,
     "new_discovered_count": 0,
