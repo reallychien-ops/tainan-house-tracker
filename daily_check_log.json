@@ -1,5 +1,15 @@
 [
   {
+    "timestamp": "2026-12-10 09:00",
+    "checked_count": 93,
+    "new_discovered_count": 2,
+    "changes": [
+      "🆕 新物件：台南市安南區安興街 僅剩一戶全新完工坐擁四大園區精裝雙車墅 1788 萬（2.3 年）",
+      "🆕 新物件：台南市永康區新中街 永康鹽行南應大旁五米面寬雙車墅 1888 萬（19.9 年）"
+    ],
+    "errors": []
+  },
+  {
     "timestamp": "2026-12-09 09:00",
     "checked_count": 92,
     "new_discovered_count": 1,
