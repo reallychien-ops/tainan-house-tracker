@@ -1,5 +1,18 @@
 [
   {
+    "timestamp": "2026-12-12 09:00",
+    "checked_count": 93,
+    "new_discovered_count": 1,
+    "changes": [
+      "📉 降價 100 萬：安南區北安路三段 1880→1780 萬",
+      "🆕 新物件：台南市新化區民生路 專｜新化高中輕屋齡大面寬併排雙車墅 1850 萬（11.6 年）"
+    ],
+    "errors": [
+      "P03 查價失敗：Failed to perform, curl: (7) Failed to connect to www.rakuya.com.tw:443 after 12152 ms: Could not connect to server. See https://curl.se/libcurl/c/libcurl-errors.html first for more details.",
+      "P77 查價失敗：永慶頁面讀不到價格"
+    ]
+  },
+  {
     "timestamp": "2026-12-11 09:00",
     "checked_count": 94,
     "new_discovered_count": 0,
