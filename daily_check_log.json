@@ -1,5 +1,17 @@
 [
   {
+    "timestamp": "2026-12-15 09:00",
+    "checked_count": 95,
+    "new_discovered_count": 1,
+    "changes": [
+      "📉 降價 90 萬：仁德區中正路二段 1688→1598 萬",
+      "🆕 新物件：台南市永康區新民街 南應大旁 八套房滿租 置產車庫別墅 1588 萬（18.2 年）"
+    ],
+    "errors": [
+      "P03 查價失敗：Failed to perform, curl: (7) Failed to connect to www.rakuya.com.tw:443 after 13312 ms: Could not connect to server. See https://curl.se/libcurl/c/libcurl-errors.html first for more details."
+    ]
+  },
+  {
     "timestamp": "2026-12-14 09:00",
     "checked_count": 96,
     "new_discovered_count": 0,
