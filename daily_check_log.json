@@ -1,5 +1,18 @@
 [
   {
+    "timestamp": "2026-12-16 09:00",
+    "checked_count": 96,
+    "new_discovered_count": 0,
+    "changes": [
+      "📉 降價 20 萬：安南區怡安路一段 1600→1580 萬",
+      "📉 降價 62 萬：安南區城西街二段 1360→1298 萬",
+      "❌ 已下架：善化區健康街（善化火車站生活圈理想大地孝親車墅）"
+    ],
+    "errors": [
+      "P03 查價失敗：Failed to perform, curl: (7) Failed to connect to www.rakuya.com.tw:443 after 14155 ms: Could not connect to server. See https://curl.se/libcurl/c/libcurl-errors.html first for more details."
+    ]
+  },
+  {
     "timestamp": "2026-12-15 09:00",
     "checked_count": 95,
     "new_discovered_count": 1,
