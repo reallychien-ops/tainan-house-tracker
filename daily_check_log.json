@@ -1,5 +1,18 @@
 [
   {
+    "timestamp": "2026-12-17 09:00",
+    "checked_count": 95,
+    "new_discovered_count": 0,
+    "changes": [
+      "📉 降價 138 萬：安南區長溪路三段 1788→1650 萬",
+      "📉 降價 100 萬：中西區西賢二街 1880→1780 萬",
+      "📉 降價 88 萬：永康區新民街 1588→1500 萬"
+    ],
+    "errors": [
+      "P03 查價失敗：Failed to perform, curl: (7) Failed to connect to www.rakuya.com.tw:443 after 11291 ms: Could not connect to server. See https://curl.se/libcurl/c/libcurl-errors.html first for more details."
+    ]
+  },
+  {
     "timestamp": "2026-12-16 09:00",
     "checked_count": 96,
     "new_discovered_count": 0,
