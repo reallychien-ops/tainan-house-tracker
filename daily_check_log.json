@@ -1,5 +1,15 @@
 [
   {
+    "timestamp": "2026-12-18 09:00",
+    "checked_count": 96,
+    "new_discovered_count": 1,
+    "changes": [
+      "❌ 已下架：仁德區土庫三街（(專)仁德近永大|東區|復興國中學區|輕齡車墅）",
+      "🆕 新物件：台南市安南區海中街 ✨安南區全新雙車美車墅 可隔孝親房 1780 萬（0.4 年）"
+    ],
+    "errors": []
+  },
+  {
     "timestamp": "2026-12-17 09:00",
     "checked_count": 95,
     "new_discovered_count": 0,
