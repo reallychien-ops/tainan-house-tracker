@@ -1,5 +1,14 @@
 [
   {
+    "timestamp": "2026-12-23 09:00",
+    "checked_count": 99,
+    "new_discovered_count": 0,
+    "changes": [
+      "❌ 已下架：仁德區義林十街（仁德義林｜面公園｜大地坪傳統車墅）"
+    ],
+    "errors": []
+  },
+  {
     "timestamp": "2026-12-22 09:00",
     "checked_count": 98,
     "new_discovered_count": 1,
