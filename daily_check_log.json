@@ -1,5 +1,14 @@
 [
   {
+    "timestamp": "2026-12-24 09:00",
+    "checked_count": 98,
+    "new_discovered_count": 0,
+    "changes": [
+      "📉 降價 90 萬：中西區西賢一街（太平洋華城） 1288→1198 萬"
+    ],
+    "errors": []
+  },
+  {
     "timestamp": "2026-12-23 09:00",
     "checked_count": 99,
     "new_discovered_count": 0,
