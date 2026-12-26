@@ -1,5 +1,15 @@
 [
   {
+    "timestamp": "2026-12-26 09:00",
+    "checked_count": 99,
+    "new_discovered_count": 1,
+    "changes": [
+      "❌ 已下架：善化區陽明路（善化市區）（善化南科四房大面寬雙車墅(免追垃圾車)）",
+      "🆕 新物件：台南市新市區中山路 新市精緻透天｜輕屋齡雙車庫近台積電、國道交通便利 1698 萬（5.5 年）"
+    ],
+    "errors": []
+  },
+  {
     "timestamp": "2026-12-25 09:00",
     "checked_count": 98,
     "new_discovered_count": 1,
