@@ -1,5 +1,14 @@
 [
   {
+    "timestamp": "2026-12-28 09:00",
+    "checked_count": 99,
+    "new_discovered_count": 0,
+    "changes": [
+      "❌ 已下架：安平區建平十一街（佳展大方）（（專）安平近中西區｜佳展大方 ｜朝南輕齡明亮三房）"
+    ],
+    "errors": []
+  },
+  {
     "timestamp": "2026-12-27 09:00",
     "checked_count": 99,
     "new_discovered_count": 0,
