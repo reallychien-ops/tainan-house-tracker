@@ -1,5 +1,14 @@
 [
   {
+    "timestamp": "2026-12-30 09:00",
+    "checked_count": 94,
+    "new_discovered_count": 0,
+    "changes": [
+      "📉 降價 45 萬：新市區大社（首富堡3期） 1335→1290 萬"
+    ],
+    "errors": []
+  },
+  {
     "timestamp": "2026-12-29 09:00",
     "checked_count": 98,
     "new_discovered_count": 0,
