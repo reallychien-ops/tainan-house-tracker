@@ -1,5 +1,15 @@
 [
   {
+    "timestamp": "2026-12-31 09:00",
+    "checked_count": 94,
+    "new_discovered_count": 0,
+    "changes": [
+      "📈 漲價 220 萬：永康區東橋一路周邊（大橋） 1760→1980 萬",
+      "❌ 已下架：安南區城西街二段（安南區春池全新孝親車墅）"
+    ],
+    "errors": []
+  },
+  {
     "timestamp": "2026-12-30 09:00",
     "checked_count": 94,
     "new_discovered_count": 0,
