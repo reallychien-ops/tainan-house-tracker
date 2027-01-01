@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-31 09:00",
+ "updated_at": "2027-01-01 09:00",
  "spreadsheet_id": "1R3vS8mfq9VH-YCfOArEKBaqKMST2HmpqD9MVI66TsW0",
  "spreadsheet_url": "https://docs.google.com/spreadsheets/d/1R3vS8mfq9VH-YCfOArEKBaqKMST2HmpqD9MVI66TsW0/edit",
  "properties": [
@@ -122,7 +122,7 @@
    "initial_price": 1760.0,
    "price_trend": "📈漲價220萬(原1760萬)",
    "status": "上架追蹤中",
-   "last_checked": "2026-12-31 09:00",
+   "last_checked": "2027-01-01 09:00",
    "added_at": "2026-11-10",
    "price_history": [
     {
@@ -363,7 +363,7 @@
    "initial_price": 1558.0,
    "price_trend": "持平",
    "status": "上架追蹤中",
-   "last_checked": "2026-12-31 09:00",
+   "last_checked": "2027-01-01 09:00",
    "added_at": "2026-11-10",
    "price_history": [
     {
@@ -418,9 +418,9 @@
    "lng": 120.3173,
    "row_index": 10,
    "initial_price": 1680.0,
-   "price_trend": "持平",
-   "status": "上架追蹤中",
-   "last_checked": "2026-12-31 09:00",
+   "price_trend": "已下架",
+   "status": "已下架",
+   "last_checked": "2027-01-01 09:00",
    "added_at": "2026-11-10",
    "price_history": [
     {
@@ -442,7 +442,8 @@
      "dist": 233
     }
    ],
-   "flood_src": "水利署第三代淹水潛勢・一日650mm"
+   "flood_src": "水利署第三代淹水潛勢・一日650mm",
+   "delisted_at": "2027-01-01"
   },
   {
    "id": "P08",
@@ -477,7 +478,7 @@
    "initial_price": 1898.0,
    "price_trend": "📉降價100萬(原1798萬)",
    "status": "上架追蹤中",
-   "last_checked": "2026-12-31 09:00",
+   "last_checked": "2027-01-01 09:00",
    "added_at": "2026-11-10",
    "price_history": [
     {
@@ -542,7 +543,7 @@
    "initial_price": 1480.0,
    "price_trend": "持平",
    "status": "上架追蹤中",
-   "last_checked": "2026-12-31 09:00",
+   "last_checked": "2027-01-01 09:00",
    "added_at": "2026-11-10",
    "price_history": [
     {
@@ -669,7 +670,7 @@
    "initial_price": 1686.0,
    "price_trend": "持平",
    "status": "上架追蹤中",
-   "last_checked": "2026-12-31 09:00",
+   "last_checked": "2027-01-01 09:00",
    "added_at": "2026-11-10",
    "price_history": [
     {
@@ -738,7 +739,7 @@
    "initial_price": 1688.0,
    "price_trend": "持平",
    "status": "上架追蹤中",
-   "last_checked": "2026-12-31 09:00",
+   "last_checked": "2027-01-01 09:00",
    "added_at": "2026-11-10",
    "price_history": [
     {
@@ -915,7 +916,7 @@
    "initial_price": 1335.0,
    "price_trend": "📉降價45萬(原1335萬)",
    "status": "上架追蹤中",
-   "last_checked": "2026-12-31 09:00",
+   "last_checked": "2027-01-01 09:00",
    "added_at": "2026-11-10",
    "price_history": [
     {
@@ -1122,9 +1123,9 @@
    "lng": 120.2566,
    "row_index": 21,
    "initial_price": 1698.0,
-   "price_trend": "持平",
-   "status": "避雷對照/不追蹤",
-   "last_checked": "2026-12-31 09:00",
+   "price_trend": "已下架",
+   "status": "已下架",
+   "last_checked": "2027-01-01 09:00",
    "added_at": "2026-11-10",
    "price_history": [
     {
@@ -1194,7 +1195,8 @@
      "dist": 432
     }
    ],
-   "flood_src": "水利署第三代淹水潛勢・一日650mm"
+   "flood_src": "水利署第三代淹水潛勢・一日650mm",
+   "delisted_at": "2027-01-01"
   },
   {
    "id": "P19",
@@ -1333,7 +1335,7 @@
    "status": "上架追蹤中",
    "price_trend": "🆕新上架",
    "added_at": "2026-11-13",
-   "last_checked": "2026-12-31 09:00",
+   "last_checked": "2027-01-01 09:00",
    "rank": "🆕新案雷達",
    "zone_type": "自動巡檢新案",
    "district_road": "安南區安豐五街",
@@ -1494,7 +1496,7 @@
    "status": "上架追蹤中",
    "price_trend": "🆕新上架",
    "added_at": "2026-11-13",
-   "last_checked": "2026-12-31 09:00",
+   "last_checked": "2027-01-01 09:00",
    "rank": "🆕新案雷達",
    "zone_type": "自動巡檢新案",
    "district_road": "安南區城安西街",
@@ -1562,7 +1564,7 @@
    "status": "上架追蹤中",
    "price_trend": "🆕新上架",
    "added_at": "2026-11-13",
-   "last_checked": "2026-12-31 09:00",
+   "last_checked": "2027-01-01 09:00",
    "rank": "🆕新案雷達",
    "zone_type": "自動巡檢新案",
    "district_road": "安南區州南八街",
@@ -1651,10 +1653,10 @@
   {
    "id": "P25",
    "tracked": true,
-   "status": "上架追蹤中",
-   "price_trend": "🆕新上架",
+   "status": "已下架",
+   "price_trend": "已下架",
    "added_at": "2026-11-13",
-   "last_checked": "2026-12-31 09:00",
+   "last_checked": "2027-01-01 09:00",
    "rank": "🆕新案雷達",
    "zone_type": "自動巡檢新案",
    "district_road": "安南區城安三街",
@@ -1714,7 +1716,8 @@
      "dist": 467
     }
    ],
-   "flood_src": "水利署第三代淹水潛勢・一日650mm"
+   "flood_src": "水利署第三代淹水潛勢・一日650mm",
+   "delisted_at": "2027-01-01"
   },
   {
    "id": "P26",
@@ -1722,7 +1725,7 @@
    "status": "上架追蹤中",
    "price_trend": "📉降價100萬(原1698萬)",
    "added_at": "2026-11-13",
-   "last_checked": "2026-12-31 09:00",
+   "last_checked": "2027-01-01 09:00",
    "rank": "🆕新案雷達",
    "zone_type": "自動巡檢新案",
    "district_road": "安南區安中路四段",
@@ -1821,10 +1824,10 @@
   {
    "id": "P27",
    "tracked": true,
-   "status": "上架追蹤中",
-   "price_trend": "📉降價100萬(原1698萬)",
+   "status": "已下架",
+   "price_trend": "已下架",
    "added_at": "2026-11-13",
-   "last_checked": "2026-12-31 09:00",
+   "last_checked": "2027-01-01 09:00",
    "rank": "🆕新案雷達",
    "zone_type": "自動巡檢新案",
    "district_road": "安南區環館北路",
@@ -1888,7 +1891,8 @@
      "dist": 357
     }
    ],
-   "flood_src": "水利署第三代淹水潛勢・一日650mm"
+   "flood_src": "水利署第三代淹水潛勢・一日650mm",
+   "delisted_at": "2027-01-01"
   },
   {
    "id": "P28",
@@ -1896,7 +1900,7 @@
    "status": "上架追蹤中",
    "price_trend": "🆕新上架",
    "added_at": "2026-11-13",
-   "last_checked": "2026-12-31 09:00",
+   "last_checked": "2027-01-01 09:00",
    "rank": "🆕新案雷達",
    "zone_type": "自動巡檢新案",
    "district_road": "安南區安中路四段",
@@ -1994,7 +1998,7 @@
    "status": "上架追蹤中",
    "price_trend": "🆕新上架",
    "added_at": "2026-11-13",
-   "last_checked": "2026-12-31 09:00",
+   "last_checked": "2027-01-01 09:00",
    "rank": "🆕新案雷達",
    "zone_type": "自動巡檢新案",
    "district_road": "安南區安中路四段",
@@ -2158,10 +2162,10 @@
   {
    "id": "P31",
    "tracked": true,
-   "status": "上架追蹤中",
-   "price_trend": "🆕新上架",
+   "status": "已下架",
+   "price_trend": "已下架",
    "added_at": "2026-11-13",
-   "last_checked": "2026-12-31 09:00",
+   "last_checked": "2027-01-01 09:00",
    "rank": "🆕新案雷達",
    "zone_type": "自動巡檢新案",
    "district_road": "安南區長溪路三段",
@@ -2215,7 +2219,8 @@
      "dist": 363
     }
    ],
-   "flood_src": "水利署第三代淹水潛勢・一日650mm"
+   "flood_src": "水利署第三代淹水潛勢・一日650mm",
+   "delisted_at": "2027-01-01"
   },
   {
    "id": "P32",
@@ -2223,7 +2228,7 @@
    "status": "上架追蹤中",
    "price_trend": "🆕新上架",
    "added_at": "2026-11-13",
-   "last_checked": "2026-12-31 09:00",
+   "last_checked": "2027-01-01 09:00",
    "rank": "🆕新案雷達",
    "zone_type": "自動巡檢新案",
    "district_road": "安南區城西街二段",
@@ -2291,7 +2296,7 @@
    "status": "上架追蹤中",
    "price_trend": "🆕新上架",
    "added_at": "2026-11-13",
-   "last_checked": "2026-12-31 09:00",
+   "last_checked": "2027-01-01 09:00",
    "rank": "🆕新案雷達",
    "zone_type": "自動巡檢新案",
    "district_road": "安南區安中路四段",
@@ -2452,7 +2457,7 @@
    "status": "上架追蹤中",
    "price_trend": "📉降價100萬(原1580萬)",
    "added_at": "2026-11-13",
-   "last_checked": "2026-12-31 09:00",
+   "last_checked": "2027-01-01 09:00",
    "rank": "🆕新案雷達",
    "zone_type": "自動巡檢新案",
    "district_road": "安南區怡安路一段",
@@ -2528,7 +2533,7 @@
    "status": "上架追蹤中",
    "price_trend": "🆕新上架",
    "added_at": "2026-11-13",
-   "last_checked": "2026-12-31 09:00",
+   "last_checked": "2027-01-01 09:00",
    "rank": "🆕新案雷達",
    "zone_type": "自動巡檢新案",
    "district_road": "安南區海佃路二段",
@@ -2632,7 +2637,7 @@
    "status": "上架追蹤中",
    "price_trend": "🆕新上架",
    "added_at": "2026-11-13",
-   "last_checked": "2026-12-31 09:00",
+   "last_checked": "2027-01-01 09:00",
    "rank": "🆕新案雷達",
    "zone_type": "自動巡檢新案",
    "district_road": "安南區安中路四段",
@@ -2730,7 +2735,7 @@
    "status": "上架追蹤中",
    "price_trend": "🆕新上架",
    "added_at": "2026-11-13",
-   "last_checked": "2026-12-31 09:00",
+   "last_checked": "2027-01-01 09:00",
    "rank": "🆕新案雷達",
    "zone_type": "自動巡檢新案",
    "district_road": "安南區安中路四段",
@@ -2825,10 +2830,10 @@
   {
    "id": "P39",
    "tracked": true,
-   "status": "上架追蹤中",
-   "price_trend": "🆕新上架",
+   "status": "已下架",
+   "price_trend": "已下架",
    "added_at": "2026-11-13",
-   "last_checked": "2026-12-31 09:00",
+   "last_checked": "2027-01-01 09:00",
    "rank": "🆕新案雷達",
    "zone_type": "自動巡檢新案",
    "district_road": "安南區長和路四段",
@@ -2888,7 +2893,8 @@
      "dist": 484
     }
    ],
-   "flood_src": "水利署第三代淹水潛勢・一日650mm"
+   "flood_src": "水利署第三代淹水潛勢・一日650mm",
+   "delisted_at": "2027-01-01"
   },
   {
    "id": "P40",
@@ -2896,7 +2902,7 @@
    "status": "上架追蹤中",
    "price_trend": "📉降價62萬(原1360萬)",
    "added_at": "2026-11-13",
-   "last_checked": "2026-12-31 09:00",
+   "last_checked": "2027-01-01 09:00",
    "rank": "🆕新案雷達",
    "zone_type": "自動巡檢新案",
    "district_road": "安南區城西街二段",
@@ -2968,7 +2974,7 @@
    "status": "上架追蹤中",
    "price_trend": "📉降價138萬(原1788萬)",
    "added_at": "2026-11-13",
-   "last_checked": "2026-12-31 09:00",
+   "last_checked": "2027-01-01 09:00",
    "rank": "🆕新案雷達",
    "zone_type": "自動巡檢新案",
    "district_road": "安南區長溪路三段",
@@ -3034,7 +3040,7 @@
    "status": "上架追蹤中",
    "price_trend": "🆕新上架",
    "added_at": "2026-11-13",
-   "last_checked": "2026-12-31 09:00",
+   "last_checked": "2027-01-01 09:00",
    "rank": "🆕新案雷達",
    "zone_type": "自動巡檢新案",
    "district_road": "安南區安中路四段",
@@ -3207,7 +3213,7 @@
    "status": "上架追蹤中",
    "price_trend": "📉降價101萬(原1899萬)",
    "added_at": "2026-11-13",
-   "last_checked": "2026-12-31 09:00",
+   "last_checked": "2027-01-01 09:00",
    "rank": "🆕新案雷達",
    "zone_type": "自動巡檢新案",
    "district_road": "永康區自強路",
@@ -3259,21 +3265,25 @@
    "id": "P45",
    "tracked": true,
    "status": "上架追蹤中",
-   "price_trend": "🆕新上架",
+   "price_trend": "📉降價82萬(原1880萬)",
    "added_at": "2026-11-13",
-   "last_checked": "2026-12-31 09:00",
+   "last_checked": "2027-01-01 09:00",
    "rank": "🆕新案雷達",
    "zone_type": "自動巡檢新案",
    "district_road": "永康區和平路",
    "title": "南科最愛獨家首選晴天大面寬間間套房明亮車墅☀️",
    "developer": "【待查】新案雷達自動加入，建商與屋況尚未人工健檢",
-   "price": 1880.0,
+   "price": 1798.0,
    "initial_price": 1880.0,
-   "unit_price": 36.13,
+   "unit_price": 34.55,
    "price_history": [
     {
      "date": "2026-11-13",
      "price": 1880.0
+    },
+    {
+     "date": "2027-01-01",
+     "price": 1798.0
     }
    ],
    "ref_unit_price": "待查",
@@ -3323,7 +3333,7 @@
    "status": "上架追蹤中",
    "price_trend": "🆕新上架",
    "added_at": "2026-11-13",
-   "last_checked": "2026-12-31 09:00",
+   "last_checked": "2027-01-01 09:00",
    "rank": "🆕新案雷達",
    "zone_type": "自動巡檢新案",
    "district_road": "永康區大同街",
@@ -3394,10 +3404,10 @@
   {
    "id": "P47",
    "tracked": true,
-   "status": "上架追蹤中",
-   "price_trend": "🆕新上架",
+   "status": "已下架",
+   "price_trend": "已下架",
    "added_at": "2026-11-13",
-   "last_checked": "2026-12-31 09:00",
+   "last_checked": "2027-01-01 09:00",
    "rank": "🆕新案雷達",
    "zone_type": "自動巡檢新案",
    "district_road": "永康區富強路一段",
@@ -3457,15 +3467,16 @@
      "dist": 408
     }
    ],
-   "flood_src": "水利署第三代淹水潛勢・一日650mm"
+   "flood_src": "水利署第三代淹水潛勢・一日650mm",
+   "delisted_at": "2027-01-01"
   },
   {
    "id": "P48",
    "tracked": true,
-   "status": "上架追蹤中",
-   "price_trend": "🆕新上架",
+   "status": "已下架",
+   "price_trend": "已下架",
    "added_at": "2026-11-13",
-   "last_checked": "2026-12-31 09:00",
+   "last_checked": "2027-01-01 09:00",
    "rank": "🆕新案雷達",
    "zone_type": "自動巡檢新案",
    "district_road": "新化區崙子頂",
@@ -3513,7 +3524,8 @@
      "dist": 241
     }
    ],
-   "flood_src": "水利署第三代淹水潛勢・一日650mm"
+   "flood_src": "水利署第三代淹水潛勢・一日650mm",
+   "delisted_at": "2027-01-01"
   },
   {
    "id": "P49",
@@ -3521,7 +3533,7 @@
    "status": "上架追蹤中",
    "price_trend": "🆕新上架",
    "added_at": "2026-11-13",
-   "last_checked": "2026-12-31 09:00",
+   "last_checked": "2027-01-01 09:00",
    "rank": "🆕新案雷達",
    "zone_type": "自動巡檢新案",
    "district_road": "善化區東勢寮",
@@ -3628,7 +3640,7 @@
    "status": "上架追蹤中",
    "price_trend": "🆕新上架",
    "added_at": "2026-11-13",
-   "last_checked": "2026-12-31 09:00",
+   "last_checked": "2027-01-01 09:00",
    "rank": "🆕新案雷達",
    "zone_type": "自動巡檢新案",
    "district_road": "善化區小新營",
@@ -3696,7 +3708,7 @@
    "status": "上架追蹤中",
    "price_trend": "🆕新上架",
    "added_at": "2026-11-13",
-   "last_checked": "2026-12-31 09:00",
+   "last_checked": "2027-01-01 09:00",
    "rank": "🆕新案雷達",
    "zone_type": "自動巡檢新案",
    "district_road": "善化區西拉雅大道",
@@ -3773,10 +3785,10 @@
   {
    "id": "P53",
    "tracked": true,
-   "status": "上架追蹤中",
-   "price_trend": "🆕新上架",
+   "status": "已下架",
+   "price_trend": "已下架",
    "added_at": "2026-11-13",
-   "last_checked": "2026-12-31 09:00",
+   "last_checked": "2027-01-01 09:00",
    "rank": "🆕新案雷達",
    "zone_type": "自動巡檢新案",
    "district_road": "善化區茄拔",
@@ -3824,15 +3836,16 @@
      "dist": 490
     }
    ],
-   "flood_src": "水利署第三代淹水潛勢・一日650mm"
+   "flood_src": "水利署第三代淹水潛勢・一日650mm",
+   "delisted_at": "2027-01-01"
   },
   {
    "id": "P54",
    "tracked": true,
-   "status": "上架追蹤中",
-   "price_trend": "🆕新上架",
+   "status": "已下架",
+   "price_trend": "已下架",
    "added_at": "2026-11-13",
-   "last_checked": "2026-12-31 09:00",
+   "last_checked": "2027-01-01 09:00",
    "rank": "🆕新案雷達",
    "zone_type": "自動巡檢新案",
    "district_road": "善化區善新西路",
@@ -3892,7 +3905,8 @@
      "dist": 458
     }
    ],
-   "flood_src": "水利署第三代淹水潛勢・一日650mm"
+   "flood_src": "水利署第三代淹水潛勢・一日650mm",
+   "delisted_at": "2027-01-01"
   },
   {
    "id": "P55",
@@ -3900,7 +3914,7 @@
    "status": "上架追蹤中",
    "price_trend": "🆕新上架",
    "added_at": "2026-11-13",
-   "last_checked": "2026-12-31 09:00",
+   "last_checked": "2027-01-01 09:00",
    "rank": "🆕新案雷達",
    "zone_type": "自動巡檢新案",
    "district_road": "善化區成功路",
@@ -3950,7 +3964,7 @@
    "status": "上架追蹤中",
    "price_trend": "🆕新上架",
    "added_at": "2026-11-13",
-   "last_checked": "2026-12-31 09:00",
+   "last_checked": "2027-01-01 09:00",
    "rank": "🆕新案雷達",
    "zone_type": "自動巡檢新案",
    "district_road": "善化區成功路",
@@ -4073,7 +4087,7 @@
    "status": "上架追蹤中",
    "price_trend": "🆕新上架",
    "added_at": "2026-11-13",
-   "last_checked": "2026-12-31 09:00",
+   "last_checked": "2027-01-01 09:00",
    "rank": "🆕新案雷達",
    "zone_type": "自動巡檢新案",
    "district_road": "善化區東勢寮",
@@ -4123,7 +4137,7 @@
    "status": "上架追蹤中",
    "price_trend": "🆕新上架",
    "added_at": "2026-11-13",
-   "last_checked": "2026-12-31 09:00",
+   "last_checked": "2027-01-01 09:00",
    "rank": "🆕新案雷達",
    "zone_type": "自動巡檢新案",
    "district_road": "善化區茄拔",
@@ -4179,7 +4193,7 @@
    "status": "上架追蹤中",
    "price_trend": "🆕新上架",
    "added_at": "2026-11-13",
-   "last_checked": "2026-12-31 09:00",
+   "last_checked": "2027-01-01 09:00",
    "rank": "🆕新案雷達",
    "zone_type": "自動巡檢新案",
    "district_road": "善化區東勢寮",
@@ -4304,7 +4318,7 @@
    "status": "上架追蹤中",
    "price_trend": "🆕新上架",
    "added_at": "2026-11-13",
-   "last_checked": "2026-12-31 09:00",
+   "last_checked": "2027-01-01 09:00",
    "rank": "🆕新案雷達",
    "zone_type": "自動巡檢新案",
    "district_road": "新市區大營",
@@ -4372,7 +4386,7 @@
    "status": "上架追蹤中",
    "price_trend": "🆕新上架",
    "added_at": "2026-11-13",
-   "last_checked": "2026-12-31 09:00",
+   "last_checked": "2027-01-01 09:00",
    "rank": "🆕新案雷達",
    "zone_type": "自動巡檢新案",
    "district_road": "新市區大社",
@@ -4428,7 +4442,7 @@
    "status": "上架追蹤中",
    "price_trend": "🆕新上架",
    "added_at": "2026-11-13",
-   "last_checked": "2026-12-31 09:00",
+   "last_checked": "2027-01-01 09:00",
    "rank": "🆕新案雷達",
    "zone_type": "自動巡檢新案",
    "district_road": "新市區西拉雅大道",
@@ -4505,10 +4519,10 @@
   {
    "id": "P65",
    "tracked": true,
-   "status": "上架追蹤中",
-   "price_trend": "🆕新上架",
+   "status": "已下架",
+   "price_trend": "已下架",
    "added_at": "2026-11-13",
-   "last_checked": "2026-12-31 09:00",
+   "last_checked": "2027-01-01 09:00",
    "rank": "🆕新案雷達",
    "zone_type": "自動巡檢新案",
    "district_road": "新市區大社",
@@ -4556,7 +4570,8 @@
      "dist": 485
     }
    ],
-   "flood_src": "水利署第三代淹水潛勢・一日650mm"
+   "flood_src": "水利署第三代淹水潛勢・一日650mm",
+   "delisted_at": "2027-01-01"
   },
   {
    "id": "P66",
@@ -4654,10 +4669,10 @@
   {
    "id": "P67",
    "tracked": true,
-   "status": "上架追蹤中",
-   "price_trend": "🆕新上架",
+   "status": "已下架",
+   "price_trend": "已下架",
    "added_at": "2026-11-13",
-   "last_checked": "2026-12-31 09:00",
+   "last_checked": "2027-01-01 09:00",
    "rank": "🆕新案雷達",
    "zone_type": "自動巡檢新案",
    "district_road": "新市區大營",
@@ -4717,15 +4732,16 @@
      "dist": 368
     }
    ],
-   "flood_src": "水利署第三代淹水潛勢・一日650mm"
+   "flood_src": "水利署第三代淹水潛勢・一日650mm",
+   "delisted_at": "2027-01-01"
   },
   {
    "id": "P68",
    "tracked": true,
-   "status": "上架追蹤中",
-   "price_trend": "🆕新上架",
+   "status": "已下架",
+   "price_trend": "已下架",
    "added_at": "2026-11-13",
-   "last_checked": "2026-12-31 09:00",
+   "last_checked": "2027-01-01 09:00",
    "rank": "🆕新案雷達",
    "zone_type": "自動巡檢新案",
    "district_road": "安定區管寮",
@@ -4779,7 +4795,8 @@
      "dist": 308
     }
    ],
-   "flood_src": "水利署第三代淹水潛勢・一日650mm"
+   "flood_src": "水利署第三代淹水潛勢・一日650mm",
+   "delisted_at": "2027-01-01"
   },
   {
    "id": "P69",
@@ -4787,7 +4804,7 @@
    "status": "上架追蹤中",
    "price_trend": "🆕新上架",
    "added_at": "2026-11-13",
-   "last_checked": "2026-12-31 09:00",
+   "last_checked": "2027-01-01 09:00",
    "rank": "🆕新案雷達",
    "zone_type": "自動巡檢新案",
    "district_road": "安定區新吉",
@@ -4855,7 +4872,7 @@
    "status": "上架追蹤中",
    "price_trend": "🆕新上架",
    "added_at": "2026-11-13",
-   "last_checked": "2026-12-31 09:00",
+   "last_checked": "2027-01-01 09:00",
    "rank": "🆕新案雷達",
    "zone_type": "自動巡檢新案",
    "district_road": "安定區許中營",
@@ -4935,7 +4952,7 @@
    "status": "上架追蹤中",
    "price_trend": "🆕新上架",
    "added_at": "2026-11-13",
-   "last_checked": "2026-12-31 09:00",
+   "last_checked": "2027-01-01 09:00",
    "rank": "🆕新案雷達",
    "zone_type": "自動巡檢新案",
    "district_road": "麻豆區朝天一街",
@@ -5036,7 +5053,7 @@
    "status": "上架追蹤中",
    "price_trend": "🆕新上架",
    "added_at": "2026-11-13",
-   "last_checked": "2026-12-31 09:00",
+   "last_checked": "2027-01-01 09:00",
    "rank": "🆕新案雷達",
    "zone_type": "自動巡檢新案",
    "district_road": "麻豆區朝天一街",
@@ -5086,7 +5103,7 @@
    "status": "上架追蹤中",
    "price_trend": "🆕新上架",
    "added_at": "2026-11-13",
-   "last_checked": "2026-12-31 09:00",
+   "last_checked": "2027-01-01 09:00",
    "rank": "🆕新案雷達",
    "zone_type": "自動巡檢新案",
    "district_road": "麻豆區港子尾",
@@ -5142,7 +5159,7 @@
    "status": "上架追蹤中",
    "price_trend": "🆕新上架",
    "added_at": "2026-11-13",
-   "last_checked": "2026-12-31 09:00",
+   "last_checked": "2027-01-01 09:00",
    "rank": "🆕新案雷達",
    "zone_type": "自動巡檢新案",
    "district_road": "仁德區文華路三段",
@@ -5358,7 +5375,7 @@
    "status": "上架追蹤中",
    "price_trend": "📉降價90萬(原1688萬)",
    "added_at": "2026-11-13",
-   "last_checked": "2026-12-31 09:00",
+   "last_checked": "2027-01-01 09:00",
    "rank": "🆕新案雷達",
    "zone_type": "自動巡檢新案",
    "district_road": "仁德區中正路二段",
@@ -5418,7 +5435,7 @@
    "status": "上架追蹤中",
    "price_trend": "🆕新上架",
    "added_at": "2026-11-17",
-   "last_checked": "2026-12-31 09:00",
+   "last_checked": "2027-01-01 09:00",
    "rank": "🆕新案雷達",
    "zone_type": "自動巡檢新案",
    "district_road": "麻豆區安業",
@@ -5537,7 +5554,7 @@
    "status": "上架追蹤中",
    "price_trend": "🆕新上架",
    "added_at": "2026-11-19",
-   "last_checked": "2026-12-31 09:00",
+   "last_checked": "2027-01-01 09:00",
    "rank": "🆕新案雷達",
    "zone_type": "自動巡檢新案",
    "district_road": "新化區中山路",
@@ -5587,7 +5604,7 @@
    "status": "上架追蹤中",
    "price_trend": "🆕新上架",
    "added_at": "2026-11-20",
-   "last_checked": "2026-12-31 09:00",
+   "last_checked": "2027-01-01 09:00",
    "rank": "🆕新案雷達",
    "zone_type": "自動巡檢新案",
    "district_road": "仁德區義林十街",
@@ -5652,10 +5669,10 @@
   {
    "id": "P83",
    "tracked": true,
-   "status": "上架追蹤中",
-   "price_trend": "🆕新上架",
+   "status": "已下架",
+   "price_trend": "已下架",
    "added_at": "2026-11-22",
-   "last_checked": "2026-12-31 09:00",
+   "last_checked": "2027-01-01 09:00",
    "rank": "✅湖美_手動加入",
    "zone_type": "市區（中西區湖美）",
    "district_road": "中西區頂美二街",
@@ -5733,15 +5750,16 @@
      "lng": 120.180064,
      "dist": 480
     }
-   ]
+   ],
+   "delisted_at": "2027-01-01"
   },
   {
    "id": "P84",
    "tracked": true,
-   "status": "上架追蹤中",
-   "price_trend": "📉降價100萬(原1880萬)",
+   "status": "已下架",
+   "price_trend": "已下架",
    "added_at": "2026-11-22",
-   "last_checked": "2026-12-31 09:00",
+   "last_checked": "2027-01-01 09:00",
    "rank": "✅湖美_手動加入",
    "zone_type": "市區（中西區湖美）",
    "district_road": "中西區西賢二街",
@@ -5811,15 +5829,16 @@
      "lng": 120.180152,
      "dist": 489
     }
-   ]
+   ],
+   "delisted_at": "2027-01-01"
   },
   {
    "id": "P85",
    "tracked": true,
-   "status": "上架追蹤中",
-   "price_trend": "🆕新上架",
+   "status": "已下架",
+   "price_trend": "已下架",
    "added_at": "2026-11-22",
-   "last_checked": "2026-12-31 09:00",
+   "last_checked": "2027-01-01 09:00",
    "rank": "⭕湖美_屋齡超標備選",
    "zone_type": "市區（中西區湖美）",
    "district_road": "中西區西賢街",
@@ -5885,7 +5904,8 @@
      "lng": 120.182966,
      "dist": 479
     }
-   ]
+   ],
+   "delisted_at": "2027-01-01"
   },
   {
    "id": "P86",
@@ -5982,7 +6002,7 @@
    "price_trend": "🆕新上架",
    "htype": "電梯大樓",
    "added_at": "2026-11-23",
-   "last_checked": "2026-12-31 09:00",
+   "last_checked": "2027-01-01 09:00",
    "rank": "🏢大樓_手動加入",
    "zone_type": "市區（中西區）",
    "district_road": "中西區民權路四段（世界湖美麗）",
@@ -6065,11 +6085,11 @@
   {
    "id": "P88",
    "tracked": true,
-   "status": "上架追蹤中",
-   "price_trend": "🆕新上架",
+   "status": "已下架",
+   "price_trend": "已下架",
    "htype": "電梯大樓",
    "added_at": "2026-11-23",
-   "last_checked": "2026-12-31 09:00",
+   "last_checked": "2027-01-01 09:00",
    "rank": "🏢大樓_手動加入",
    "zone_type": "市區（中西區）",
    "district_road": "中西區民權路四段（世界湖美麗）",
@@ -6147,7 +6167,8 @@
      "lng": 120.189052,
      "dist": 438
     }
-   ]
+   ],
+   "delisted_at": "2027-01-01"
   },
   {
    "id": "P89",
@@ -6244,7 +6265,7 @@
    "price_trend": "📉降價90萬(原1288萬)",
    "htype": "華廈",
    "added_at": "2026-11-23",
-   "last_checked": "2026-12-31 09:00",
+   "last_checked": "2027-01-01 09:00",
    "rank": "🏢大樓_手動加入",
    "zone_type": "市區（中西區）",
    "district_road": "中西區西賢一街（太平洋華城）",
@@ -6329,7 +6350,7 @@
    "price_trend": "🆕新上架",
    "htype": "華廈",
    "added_at": "2026-11-23",
-   "last_checked": "2026-12-31 09:00",
+   "last_checked": "2027-01-01 09:00",
    "rank": "🏢大樓_手動加入",
    "zone_type": "市區（中西區）",
    "district_road": "中西區美麗街（美麗佳園）",
@@ -6430,11 +6451,11 @@
   {
    "id": "P92",
    "tracked": true,
-   "status": "上架追蹤中",
-   "price_trend": "🆕新上架",
+   "status": "已下架",
+   "price_trend": "已下架",
    "htype": "華廈",
    "added_at": "2026-11-23",
-   "last_checked": "2026-12-31 09:00",
+   "last_checked": "2027-01-01 09:00",
    "rank": "🏢大樓_手動加入",
    "zone_type": "市區（中西區）",
    "district_road": "中西區美麗街（美麗佳園）",
@@ -6530,7 +6551,8 @@
      "lng": 120.193527,
      "dist": 461
     }
-   ]
+   ],
+   "delisted_at": "2027-01-01"
   },
   {
    "id": "P93",
@@ -6627,7 +6649,7 @@
    "price_trend": "🆕新上架",
    "htype": "電梯大樓",
    "added_at": "2026-11-23",
-   "last_checked": "2026-12-31 09:00",
+   "last_checked": "2027-01-01 09:00",
    "rank": "🏢大樓_手動加入",
    "zone_type": "市區（安平區）",
    "district_road": "安平區健康路三段（潤隆鉑悦）",
@@ -6696,7 +6718,7 @@
    "price_trend": "🆕新上架",
    "htype": "電梯大樓",
    "added_at": "2026-11-23",
-   "last_checked": "2026-12-31 09:00",
+   "last_checked": "2027-01-01 09:00",
    "rank": "🏢大樓_手動加入",
    "zone_type": "市區（安平區）",
    "district_road": "安平區健康路三段（潤隆鉑悅）",
@@ -6765,7 +6787,7 @@
    "price_trend": "🆕新上架",
    "htype": "電梯大樓",
    "added_at": "2026-11-23",
-   "last_checked": "2026-12-31 09:00",
+   "last_checked": "2027-01-01 09:00",
    "rank": "🏢大樓_手動加入",
    "zone_type": "市區（安平區）",
    "district_road": "安平區國平北路（興富發愛琴海）",
@@ -6822,7 +6844,7 @@
    "price_trend": "🆕新上架",
    "htype": "電梯大樓",
    "added_at": "2026-11-23",
-   "last_checked": "2026-12-31 09:00",
+   "last_checked": "2027-01-01 09:00",
    "rank": "🏢大樓_手動加入",
    "zone_type": "市區（安平區）",
    "district_road": "安平區國平北路（興富發愛琴海）",
@@ -6879,7 +6901,7 @@
    "price_trend": "🆕新上架",
    "htype": "電梯大樓",
    "added_at": "2026-11-23",
-   "last_checked": "2026-12-31 09:00",
+   "last_checked": "2027-01-01 09:00",
    "rank": "🏢大樓_手動加入",
    "zone_type": "市區（安平區）",
    "district_road": "安平區健康路三段（新悅城）",
@@ -6944,11 +6966,11 @@
   {
    "id": "P99",
    "tracked": true,
-   "status": "上架追蹤中",
-   "price_trend": "🆕新上架",
+   "status": "已下架",
+   "price_trend": "已下架",
    "htype": "電梯大樓",
    "added_at": "2026-11-23",
-   "last_checked": "2026-12-31 09:00",
+   "last_checked": "2027-01-01 09:00",
    "rank": "🏢大樓_手動加入",
    "zone_type": "市區（安平區）",
    "district_road": "安平區國平北路（潤隆真愛2）",
@@ -7002,7 +7024,8 @@
      "lng": 120.167339,
      "dist": 496
     }
-   ]
+   ],
+   "delisted_at": "2027-01-01"
   },
   {
    "id": "P100",
@@ -7011,7 +7034,7 @@
    "price_trend": "🆕新上架",
    "htype": "電梯大樓",
    "added_at": "2026-11-23",
-   "last_checked": "2026-12-31 09:00",
+   "last_checked": "2027-01-01 09:00",
    "rank": "🏢大樓_手動加入",
    "zone_type": "市區（安平區）",
    "district_road": "安平區建平八街（美夢成真(府城新象)）",
@@ -7098,7 +7121,7 @@
    "price_trend": "📉降價64萬(原899萬)",
    "htype": "華廈",
    "added_at": "2026-11-23",
-   "last_checked": "2026-12-31 09:00",
+   "last_checked": "2027-01-01 09:00",
    "rank": "🏢大樓_手動加入",
    "zone_type": "市區（安平區）",
    "district_road": "安平區建平十二街（美夢成真）",
@@ -7191,11 +7214,11 @@
   {
    "id": "P102",
    "tracked": true,
-   "status": "上架追蹤中",
-   "price_trend": "🆕新上架",
+   "status": "已下架",
+   "price_trend": "已下架",
    "htype": "華廈",
    "added_at": "2026-11-23",
-   "last_checked": "2026-12-31 09:00",
+   "last_checked": "2027-01-01 09:00",
    "rank": "🏢大樓_手動加入",
    "zone_type": "市區（安平區）",
    "district_road": "安平區文平路（福祿壽大樓）",
@@ -7255,16 +7278,17 @@
      "lng": 120.176627,
      "dist": 465
     }
-   ]
+   ],
+   "delisted_at": "2027-01-01"
   },
   {
    "id": "P103",
    "tracked": true,
-   "status": "上架追蹤中",
-   "price_trend": "🆕新上架",
+   "status": "已下架",
+   "price_trend": "已下架",
    "htype": "華廈",
    "added_at": "2026-11-23",
-   "last_checked": "2026-12-31 09:00",
+   "last_checked": "2027-01-01 09:00",
    "rank": "🏢大樓_手動加入",
    "zone_type": "市區（安平區）",
    "district_road": "安平區建平九街（朝代王國）",
@@ -7342,7 +7366,8 @@
      "lng": 120.179541,
      "dist": 416
     }
-   ]
+   ],
+   "delisted_at": "2027-01-01"
   },
   {
    "id": "P104",
@@ -7350,7 +7375,7 @@
    "status": "上架追蹤中",
    "price_trend": "🆕新上架",
    "added_at": "2026-11-23",
-   "last_checked": "2026-12-31 09:00",
+   "last_checked": "2027-01-01 09:00",
    "rank": "🆕新案雷達",
    "zone_type": "自動巡檢新案",
    "district_road": "麻豆區柚安路二段",
@@ -7400,7 +7425,7 @@
    "status": "上架追蹤中",
    "price_trend": "🆕新上架",
    "added_at": "2026-11-24",
-   "last_checked": "2026-12-31 09:00",
+   "last_checked": "2027-01-01 09:00",
    "rank": "🆕新案雷達",
    "zone_type": "自動巡檢新案",
    "district_road": "安南區城西街二段",
@@ -7468,7 +7493,7 @@
    "status": "上架追蹤中",
    "price_trend": "🆕新上架",
    "added_at": "2026-11-28",
-   "last_checked": "2026-12-31 09:00",
+   "last_checked": "2027-01-01 09:00",
    "rank": "🆕新案雷達",
    "zone_type": "自動巡檢新案",
    "district_road": "安南區海佃路四段",
@@ -7545,10 +7570,10 @@
   {
    "id": "P107",
    "tracked": true,
-   "status": "上架追蹤中",
-   "price_trend": "📉降價100萬(原1880萬)",
+   "status": "已下架",
+   "price_trend": "已下架",
    "added_at": "2026-11-30",
-   "last_checked": "2026-12-31 09:00",
+   "last_checked": "2027-01-01 09:00",
    "rank": "🆕新案雷達",
    "zone_type": "自動巡檢新案",
    "district_road": "安南區北安路三段",
@@ -7636,7 +7661,8 @@
    ],
    "flood_level": "low",
    "flood_desc": "🟢 一日 650mm 豪雨也不在淹水潛勢區（水利署第三代淹水潛勢，座標以路段估）",
-   "flood_src": "水利署第三代淹水潛勢・一日650mm"
+   "flood_src": "水利署第三代淹水潛勢・一日650mm",
+   "delisted_at": "2027-01-01"
   },
   {
    "id": "P108",
@@ -7713,7 +7739,7 @@
    "status": "上架追蹤中",
    "price_trend": "🆕新上架",
    "added_at": "2026-12-02",
-   "last_checked": "2026-12-31 09:00",
+   "last_checked": "2027-01-01 09:00",
    "rank": "🆕新案雷達",
    "zone_type": "自動巡檢新案",
    "district_road": "善化區茄拔",
@@ -7769,7 +7795,7 @@
    "status": "上架追蹤中",
    "price_trend": "🆕新上架",
    "added_at": "2026-12-09",
-   "last_checked": "2026-12-31 09:00",
+   "last_checked": "2027-01-01 09:00",
    "rank": "🆕新案雷達",
    "zone_type": "自動巡檢新案",
    "district_road": "仁德區上崙一街",
@@ -7837,7 +7863,7 @@
    "status": "上架追蹤中",
    "price_trend": "🆕新上架",
    "added_at": "2026-12-10",
-   "last_checked": "2026-12-31 09:00",
+   "last_checked": "2027-01-01 09:00",
    "rank": "🆕新案雷達",
    "zone_type": "自動巡檢新案",
    "district_road": "安南區安興街",
@@ -7893,7 +7919,7 @@
    "status": "上架追蹤中",
    "price_trend": "🆕新上架",
    "added_at": "2026-12-10",
-   "last_checked": "2026-12-31 09:00",
+   "last_checked": "2027-01-01 09:00",
    "rank": "🆕新案雷達",
    "zone_type": "自動巡檢新案",
    "district_road": "永康區新中街",
@@ -7979,7 +8005,7 @@
    "status": "上架追蹤中",
    "price_trend": "🆕新上架",
    "added_at": "2026-12-12",
-   "last_checked": "2026-12-31 09:00",
+   "last_checked": "2027-01-01 09:00",
    "rank": "🆕新案雷達",
    "zone_type": "自動巡檢新案",
    "district_road": "新化區民生路",
@@ -8059,7 +8085,7 @@
    "status": "上架追蹤中",
    "price_trend": "📉降價88萬(原1588萬)",
    "added_at": "2026-12-15",
-   "last_checked": "2026-12-31 09:00",
+   "last_checked": "2027-01-01 09:00",
    "rank": "🆕新案雷達",
    "zone_type": "自動巡檢新案",
    "district_road": "永康區新民街",
@@ -8167,7 +8193,7 @@
    "status": "上架追蹤中",
    "price_trend": "🆕新上架",
    "added_at": "2026-12-18",
-   "last_checked": "2026-12-31 09:00",
+   "last_checked": "2027-01-01 09:00",
    "rank": "🆕新案雷達",
    "zone_type": "自動巡檢新案",
    "district_road": "安南區海中街",
@@ -8253,7 +8279,7 @@
    "status": "上架追蹤中",
    "price_trend": "🆕新上架",
    "added_at": "2026-12-19",
-   "last_checked": "2026-12-31 09:00",
+   "last_checked": "2027-01-01 09:00",
    "rank": "🆕新案雷達",
    "zone_type": "自動巡檢新案",
    "district_road": "安南區安興街",
@@ -8309,7 +8335,7 @@
    "status": "上架追蹤中",
    "price_trend": "🆕新上架",
    "added_at": "2026-12-19",
-   "last_checked": "2026-12-31 09:00",
+   "last_checked": "2027-01-01 09:00",
    "rank": "🆕新案雷達",
    "zone_type": "自動巡檢新案",
    "district_road": "安南區海中街",
@@ -8395,7 +8421,7 @@
    "status": "上架追蹤中",
    "price_trend": "🆕新上架",
    "added_at": "2026-12-22",
-   "last_checked": "2026-12-31 09:00",
+   "last_checked": "2027-01-01 09:00",
    "rank": "🆕新案雷達",
    "zone_type": "自動巡檢新案",
    "district_road": "新市區西拉雅大道",
@@ -8475,7 +8501,7 @@
    "status": "上架追蹤中",
    "price_trend": "🆕新上架",
    "added_at": "2026-12-25",
-   "last_checked": "2026-12-31 09:00",
+   "last_checked": "2027-01-01 09:00",
    "rank": "🆕新案雷達",
    "zone_type": "自動巡檢新案",
    "district_road": "安南區安中路四段",
@@ -8573,7 +8599,7 @@
    "status": "上架追蹤中",
    "price_trend": "🆕新上架",
    "added_at": "2026-12-26",
-   "last_checked": "2026-12-31 09:00",
+   "last_checked": "2027-01-01 09:00",
    "rank": "🆕新案雷達",
    "zone_type": "自動巡檢新案",
    "district_road": "新市區中山路",
@@ -8653,6 +8679,180 @@
      "lat": 23.083049,
      "lng": 120.300427,
      "dist": 473
+    }
+   ],
+   "flood_level": "low",
+   "flood_desc": "🟢 一日 650mm 豪雨也不在淹水潛勢區（水利署第三代淹水潛勢，座標以路段估）",
+   "flood_src": "水利署第三代淹水潛勢・一日650mm"
+  },
+  {
+   "id": "P121",
+   "tracked": true,
+   "status": "上架追蹤中",
+   "price_trend": "🆕新上架",
+   "added_at": "2027-01-01",
+   "last_checked": "2027-01-01 09:00",
+   "rank": "🆕新案雷達",
+   "zone_type": "自動巡檢新案",
+   "district_road": "永康區自強路",
+   "title": "永康大灣自強路！臨路傳統5房車墅！大地坪屋況好",
+   "developer": "【待查】新案雷達自動加入，建商與屋況尚未人工健檢",
+   "price": 1798.0,
+   "initial_price": 1798.0,
+   "unit_price": 28.87,
+   "price_history": [
+    {
+     "date": "2027-01-01",
+     "price": 1798.0
+    }
+   ],
+   "ref_unit_price": "待查",
+   "target_price": "1,618 ～ 1,672 萬",
+   "cash_needed": "約 413 萬（貸8成試算）",
+   "monthly_pay": "約 57,579 元",
+   "age": 20.8,
+   "area_str": "建 62.27 / 地 31.22",
+   "layout": "5房(室)2廳4衛｜1~4/4樓",
+   "garage_road": "待查（標題含車庫/車墅才會被搜尋到）",
+   "commute_pogo": "",
+   "liq_desc": "🟡 中潛勢（黃區）",
+   "liq_level": "med",
+   "temple_desc": "🟢 200m內無登記宮廟（最近 二王廟 約 527m，座標以路段估）",
+   "cadastral_desc": "待查",
+   "summary_note": "2027-01-01 新案雷達加入：過宮廟 200m 與液化檢核，其餘待看屋確認",
+   "url": "https://buy.yungching.com.tw/house/7642026",
+   "lat": 23.02395,
+   "lng": 120.2456,
+   "gyms": [
+    {
+     "name": "二王廟牌樓",
+     "lat": 23.020173,
+     "lng": 120.244642,
+     "dist": 431
+    }
+   ],
+   "flood_level": "low",
+   "flood_desc": "🟢 一日 650mm 豪雨也不在淹水潛勢區（水利署第三代淹水潛勢，座標以路段估）",
+   "flood_src": "水利署第三代淹水潛勢・一日650mm"
+  },
+  {
+   "id": "P122",
+   "tracked": true,
+   "status": "上架追蹤中",
+   "price_trend": "🆕新上架",
+   "added_at": "2027-01-01",
+   "last_checked": "2027-01-01 09:00",
+   "rank": "🆕新案雷達",
+   "zone_type": "自動巡檢新案",
+   "district_road": "永康區和平路",
+   "title": "南科首選❤️並排雙車墅間間套房精裝晴天採光幸福宅",
+   "developer": "【待查】新案雷達自動加入，建商與屋況尚未人工健檢",
+   "price": 1738.0,
+   "initial_price": 1738.0,
+   "unit_price": 32.3,
+   "price_history": [
+    {
+     "date": "2027-01-01",
+     "price": 1738.0
+    }
+   ],
+   "ref_unit_price": "待查",
+   "target_price": "1,564 ～ 1,616 萬",
+   "cash_needed": "約 399 萬（貸8成試算）",
+   "monthly_pay": "約 55,657 元",
+   "age": 7.7,
+   "area_str": "建 53.81 / 地 22.56",
+   "layout": "4房(室)2廳5衛｜1~4/4樓",
+   "garage_road": "待查（標題含車庫/車墅才會被搜尋到）",
+   "commute_pogo": "",
+   "liq_desc": "🔴 高潛勢（紅區）",
+   "liq_level": "high",
+   "temple_desc": "🟢 200m內無登記宮廟（最近 順靈殿 約 527m，座標以路段估）",
+   "cadastral_desc": "待查",
+   "summary_note": "2027-01-01 新案雷達加入：過宮廟 200m 與液化檢核，其餘待看屋確認",
+   "url": "https://buy.yungching.com.tw/house/7660554",
+   "lat": 23.05133,
+   "lng": 120.2679,
+   "gyms": [
+    {
+     "name": "門柱裝飾品",
+     "lat": 23.050528,
+     "lng": 120.270058,
+     "dist": 238
+    },
+    {
+     "name": "（未命名道館）",
+     "lat": 23.047368,
+     "lng": 120.267129,
+     "dist": 447
+    },
+    {
+     "name": "馬使爺",
+     "lat": 23.055278,
+     "lng": 120.26619,
+     "dist": 472
+    }
+   ],
+   "flood_level": "low",
+   "flood_desc": "🟢 一日 650mm 豪雨也不在淹水潛勢區（水利署第三代淹水潛勢，座標以路段估）",
+   "flood_src": "水利署第三代淹水潛勢・一日650mm"
+  },
+  {
+   "id": "P123",
+   "tracked": true,
+   "status": "上架追蹤中",
+   "price_trend": "🆕新上架",
+   "added_at": "2027-01-01",
+   "last_checked": "2027-01-01 09:00",
+   "rank": "🆕新案雷達",
+   "zone_type": "自動巡檢新案",
+   "district_road": "善化區陽明路",
+   "title": "善化南科｜7米2面寬雙車墅24H管理免追垃圾車",
+   "developer": "【待查】新案雷達自動加入，建商與屋況尚未人工健檢",
+   "price": 1888.0,
+   "initial_price": 1888.0,
+   "unit_price": 22.76,
+   "price_history": [
+    {
+     "date": "2027-01-01",
+     "price": 1888.0
+    }
+   ],
+   "ref_unit_price": "待查",
+   "target_price": "1,699 ～ 1,755 萬",
+   "cash_needed": "約 434 萬（貸8成試算）",
+   "monthly_pay": "約 60,461 元",
+   "age": 21.3,
+   "area_str": "建 82.94 / 地 37.56",
+   "layout": "4房(室)2廳4衛｜1~4/4樓",
+   "garage_road": "待查（標題含車庫/車墅才會被搜尋到）",
+   "commute_pogo": "",
+   "liq_desc": "🟡 中潛勢（黃區）",
+   "liq_level": "med",
+   "temple_desc": "🟢 200m內無登記宮廟（最近 普濟宮 約 209m，座標以路段估）",
+   "cadastral_desc": "待查",
+   "summary_note": "2027-01-01 新案雷達加入：過宮廟 200m 與液化檢核，其餘待看屋確認",
+   "url": "https://buy.yungching.com.tw/house/7657362",
+   "lat": 23.13331,
+   "lng": 120.2834,
+   "gyms": [
+    {
+     "name": "普濟宮",
+     "lat": 23.133976,
+     "lng": 120.285296,
+     "dist": 207
+    },
+    {
+     "name": "三階活水",
+     "lat": 23.135406,
+     "lng": 120.285613,
+     "dist": 324
+    },
+    {
+     "name": "思恩壇",
+     "lat": 23.131104,
+     "lng": 120.285734,
+     "dist": 342
     }
    ],
    "flood_level": "low",
@@ -14953,8 +15153,11 @@
   "https://buy.yungching.com.tw/house/6780662",
   "https://buy.yungching.com.tw/house/6785576",
   "https://buy.yungching.com.tw/house/6804440",
+  "https://buy.yungching.com.tw/house/6806359",
+  "https://buy.yungching.com.tw/house/6807019",
   "https://buy.yungching.com.tw/house/6807330",
   "https://buy.yungching.com.tw/house/6807593",
+  "https://buy.yungching.com.tw/house/6807724",
   "https://buy.yungching.com.tw/house/6808206",
   "https://buy.yungching.com.tw/house/6809578",
   "https://buy.yungching.com.tw/house/6814859",
@@ -15083,6 +15286,7 @@
   "https://buy.yungching.com.tw/house/7222258",
   "https://buy.yungching.com.tw/house/7223755",
   "https://buy.yungching.com.tw/house/7227384",
+  "https://buy.yungching.com.tw/house/7227772",
   "https://buy.yungching.com.tw/house/7228419",
   "https://buy.yungching.com.tw/house/7230654",
   "https://buy.yungching.com.tw/house/7232955",
@@ -15099,6 +15303,7 @@
   "https://buy.yungching.com.tw/house/7245430",
   "https://buy.yungching.com.tw/house/7248049",
   "https://buy.yungching.com.tw/house/7250921",
+  "https://buy.yungching.com.tw/house/7252250",
   "https://buy.yungching.com.tw/house/7253609",
   "https://buy.yungching.com.tw/house/7254473",
   "https://buy.yungching.com.tw/house/7263113",
@@ -15132,6 +15337,7 @@
   "https://buy.yungching.com.tw/house/7308898",
   "https://buy.yungching.com.tw/house/7309675",
   "https://buy.yungching.com.tw/house/7313489",
+  "https://buy.yungching.com.tw/house/7314629",
   "https://buy.yungching.com.tw/house/7314930",
   "https://buy.yungching.com.tw/house/7315203",
   "https://buy.yungching.com.tw/house/7315786",
@@ -15161,13 +15367,16 @@
   "https://buy.yungching.com.tw/house/7339614",
   "https://buy.yungching.com.tw/house/7341418",
   "https://buy.yungching.com.tw/house/7341442",
+  "https://buy.yungching.com.tw/house/7341936",
   "https://buy.yungching.com.tw/house/7342225",
   "https://buy.yungching.com.tw/house/7342351",
   "https://buy.yungching.com.tw/house/7342713",
   "https://buy.yungching.com.tw/house/7345674",
   "https://buy.yungching.com.tw/house/7345811",
   "https://buy.yungching.com.tw/house/7346174",
+  "https://buy.yungching.com.tw/house/7347410",
   "https://buy.yungching.com.tw/house/7347672",
+  "https://buy.yungching.com.tw/house/7348429",
   "https://buy.yungching.com.tw/house/7350234",
   "https://buy.yungching.com.tw/house/7350914",
   "https://buy.yungching.com.tw/house/7351370",
@@ -15207,6 +15416,7 @@
   "https://buy.yungching.com.tw/house/7387009",
   "https://buy.yungching.com.tw/house/7387552",
   "https://buy.yungching.com.tw/house/7389101",
+  "https://buy.yungching.com.tw/house/7389696",
   "https://buy.yungching.com.tw/house/7392363",
   "https://buy.yungching.com.tw/house/7392400",
   "https://buy.yungching.com.tw/house/7394407",
@@ -15237,6 +15447,7 @@
   "https://buy.yungching.com.tw/house/7407614",
   "https://buy.yungching.com.tw/house/7409688",
   "https://buy.yungching.com.tw/house/7410573",
+  "https://buy.yungching.com.tw/house/7414317",
   "https://buy.yungching.com.tw/house/7417652",
   "https://buy.yungching.com.tw/house/7419807",
   "https://buy.yungching.com.tw/house/7421932",
@@ -15260,6 +15471,7 @@
   "https://buy.yungching.com.tw/house/7432875",
   "https://buy.yungching.com.tw/house/7433255",
   "https://buy.yungching.com.tw/house/7433903",
+  "https://buy.yungching.com.tw/house/7434558",
   "https://buy.yungching.com.tw/house/7434662",
   "https://buy.yungching.com.tw/house/7435802",
   "https://buy.yungching.com.tw/house/7437246",
@@ -15269,7 +15481,9 @@
   "https://buy.yungching.com.tw/house/7437843",
   "https://buy.yungching.com.tw/house/7438276",
   "https://buy.yungching.com.tw/house/7438839",
+  "https://buy.yungching.com.tw/house/7439047",
   "https://buy.yungching.com.tw/house/7439245",
+  "https://buy.yungching.com.tw/house/7439427",
   "https://buy.yungching.com.tw/house/7440993",
   "https://buy.yungching.com.tw/house/7441315",
   "https://buy.yungching.com.tw/house/7444940",
@@ -15283,13 +15497,18 @@
   "https://buy.yungching.com.tw/house/7450297",
   "https://buy.yungching.com.tw/house/7452555",
   "https://buy.yungching.com.tw/house/7452950",
+  "https://buy.yungching.com.tw/house/7452962",
+  "https://buy.yungching.com.tw/house/7453017",
   "https://buy.yungching.com.tw/house/7453078",
   "https://buy.yungching.com.tw/house/7453553",
   "https://buy.yungching.com.tw/house/7454932",
   "https://buy.yungching.com.tw/house/7454933",
   "https://buy.yungching.com.tw/house/7455047",
   "https://buy.yungching.com.tw/house/7455260",
+  "https://buy.yungching.com.tw/house/7455380",
+  "https://buy.yungching.com.tw/house/7455402",
   "https://buy.yungching.com.tw/house/7455560",
+  "https://buy.yungching.com.tw/house/7456773",
   "https://buy.yungching.com.tw/house/7457171",
   "https://buy.yungching.com.tw/house/7457585",
   "https://buy.yungching.com.tw/house/7457641",
@@ -15315,6 +15534,7 @@
   "https://buy.yungching.com.tw/house/7469333",
   "https://buy.yungching.com.tw/house/7469434",
   "https://buy.yungching.com.tw/house/7469630",
+  "https://buy.yungching.com.tw/house/7469661",
   "https://buy.yungching.com.tw/house/7469821",
   "https://buy.yungching.com.tw/house/7470428",
   "https://buy.yungching.com.tw/house/7470825",
@@ -15348,6 +15568,7 @@
   "https://buy.yungching.com.tw/house/7479397",
   "https://buy.yungching.com.tw/house/7479738",
   "https://buy.yungching.com.tw/house/7479794",
+  "https://buy.yungching.com.tw/house/7481451",
   "https://buy.yungching.com.tw/house/7482395",
   "https://buy.yungching.com.tw/house/7482964",
   "https://buy.yungching.com.tw/house/7483515",
@@ -15358,6 +15579,10 @@
   "https://buy.yungching.com.tw/house/7486229",
   "https://buy.yungching.com.tw/house/7486667",
   "https://buy.yungching.com.tw/house/7488187",
+  "https://buy.yungching.com.tw/house/7489817",
+  "https://buy.yungching.com.tw/house/7489821",
+  "https://buy.yungching.com.tw/house/7489873",
+  "https://buy.yungching.com.tw/house/7491676",
   "https://buy.yungching.com.tw/house/7492541",
   "https://buy.yungching.com.tw/house/7492589",
   "https://buy.yungching.com.tw/house/7493744",
@@ -15365,6 +15590,7 @@
   "https://buy.yungching.com.tw/house/7496001",
   "https://buy.yungching.com.tw/house/7496170",
   "https://buy.yungching.com.tw/house/7496223",
+  "https://buy.yungching.com.tw/house/7496937",
   "https://buy.yungching.com.tw/house/7497442",
   "https://buy.yungching.com.tw/house/7498191",
   "https://buy.yungching.com.tw/house/7500373",
@@ -15418,7 +15644,9 @@
   "https://buy.yungching.com.tw/house/7524137",
   "https://buy.yungching.com.tw/house/7524417",
   "https://buy.yungching.com.tw/house/7524837",
+  "https://buy.yungching.com.tw/house/7525047",
   "https://buy.yungching.com.tw/house/7525176",
+  "https://buy.yungching.com.tw/house/7525252",
   "https://buy.yungching.com.tw/house/7525333",
   "https://buy.yungching.com.tw/house/7525750",
   "https://buy.yungching.com.tw/house/7526183",
@@ -15462,6 +15690,7 @@
   "https://buy.yungching.com.tw/house/7535158",
   "https://buy.yungching.com.tw/house/7535178",
   "https://buy.yungching.com.tw/house/7535476",
+  "https://buy.yungching.com.tw/house/7538582",
   "https://buy.yungching.com.tw/house/7540995",
   "https://buy.yungching.com.tw/house/7541815",
   "https://buy.yungching.com.tw/house/7542304",
@@ -15561,6 +15790,7 @@
   "https://buy.yungching.com.tw/house/7573532",
   "https://buy.yungching.com.tw/house/7574410",
   "https://buy.yungching.com.tw/house/7574569",
+  "https://buy.yungching.com.tw/house/7575151",
   "https://buy.yungching.com.tw/house/7575180",
   "https://buy.yungching.com.tw/house/7575411",
   "https://buy.yungching.com.tw/house/7575510",
@@ -15590,6 +15820,7 @@
   "https://buy.yungching.com.tw/house/7583647",
   "https://buy.yungching.com.tw/house/7583698",
   "https://buy.yungching.com.tw/house/7583816",
+  "https://buy.yungching.com.tw/house/7584011",
   "https://buy.yungching.com.tw/house/7584162",
   "https://buy.yungching.com.tw/house/7584174",
   "https://buy.yungching.com.tw/house/7584290",
@@ -15616,6 +15847,7 @@
   "https://buy.yungching.com.tw/house/7592419",
   "https://buy.yungching.com.tw/house/7593210",
   "https://buy.yungching.com.tw/house/7593299",
+  "https://buy.yungching.com.tw/house/7593497",
   "https://buy.yungching.com.tw/house/7593604",
   "https://buy.yungching.com.tw/house/7593714",
   "https://buy.yungching.com.tw/house/7594400",
@@ -15628,6 +15860,7 @@
   "https://buy.yungching.com.tw/house/7596253",
   "https://buy.yungching.com.tw/house/7596296",
   "https://buy.yungching.com.tw/house/7597368",
+  "https://buy.yungching.com.tw/house/7597569",
   "https://buy.yungching.com.tw/house/7597703",
   "https://buy.yungching.com.tw/house/7597874",
   "https://buy.yungching.com.tw/house/7598073",
@@ -15681,6 +15914,7 @@
   "https://buy.yungching.com.tw/house/7611906",
   "https://buy.yungching.com.tw/house/7612020",
   "https://buy.yungching.com.tw/house/7612147",
+  "https://buy.yungching.com.tw/house/7612290",
   "https://buy.yungching.com.tw/house/7612543",
   "https://buy.yungching.com.tw/house/7612838",
   "https://buy.yungching.com.tw/house/7613048",
@@ -15697,6 +15931,7 @@
   "https://buy.yungching.com.tw/house/7619228",
   "https://buy.yungching.com.tw/house/7619234",
   "https://buy.yungching.com.tw/house/7619705",
+  "https://buy.yungching.com.tw/house/7621676",
   "https://buy.yungching.com.tw/house/7622420",
   "https://buy.yungching.com.tw/house/7623763",
   "https://buy.yungching.com.tw/house/7626702",
@@ -15735,11 +15970,14 @@
   "https://buy.yungching.com.tw/house/7632613",
   "https://buy.yungching.com.tw/house/7632770",
   "https://buy.yungching.com.tw/house/7633073",
+  "https://buy.yungching.com.tw/house/7633380",
   "https://buy.yungching.com.tw/house/7633531",
   "https://buy.yungching.com.tw/house/7633976",
   "https://buy.yungching.com.tw/house/7634240",
   "https://buy.yungching.com.tw/house/7634304",
   "https://buy.yungching.com.tw/house/7634636",
+  "https://buy.yungching.com.tw/house/7635142",
+  "https://buy.yungching.com.tw/house/7635207",
   "https://buy.yungching.com.tw/house/7635222",
   "https://buy.yungching.com.tw/house/7635274",
   "https://buy.yungching.com.tw/house/7635330",
@@ -15753,6 +15991,7 @@
   "https://buy.yungching.com.tw/house/7641223",
   "https://buy.yungching.com.tw/house/7641581",
   "https://buy.yungching.com.tw/house/7641643",
+  "https://buy.yungching.com.tw/house/7642026",
   "https://buy.yungching.com.tw/house/7642039",
   "https://buy.yungching.com.tw/house/7642093",
   "https://buy.yungching.com.tw/house/7642321",
@@ -15764,6 +16003,7 @@
   "https://buy.yungching.com.tw/house/7644671",
   "https://buy.yungching.com.tw/house/7645198",
   "https://buy.yungching.com.tw/house/7645388",
+  "https://buy.yungching.com.tw/house/7646628",
   "https://buy.yungching.com.tw/house/7646913",
   "https://buy.yungching.com.tw/house/7648048",
   "https://buy.yungching.com.tw/house/7648152",
@@ -15787,9 +16027,14 @@
   "https://buy.yungching.com.tw/house/7655876",
   "https://buy.yungching.com.tw/house/7656184",
   "https://buy.yungching.com.tw/house/7656445",
+  "https://buy.yungching.com.tw/house/7657362",
   "https://buy.yungching.com.tw/house/7657659",
   "https://buy.yungching.com.tw/house/7657915",
   "https://buy.yungching.com.tw/house/7658416",
-  "https://buy.yungching.com.tw/house/7659253"
+  "https://buy.yungching.com.tw/house/7658795",
+  "https://buy.yungching.com.tw/house/7659253",
+  "https://buy.yungching.com.tw/house/7659510",
+  "https://buy.yungching.com.tw/house/7659535",
+  "https://buy.yungching.com.tw/house/7660554"
  ]
 }
