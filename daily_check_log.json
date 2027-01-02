@@ -1,5 +1,14 @@
 [
   {
+    "timestamp": "2027-01-02 09:00",
+    "checked_count": 74,
+    "new_discovered_count": 0,
+    "changes": [
+      "✅ 全部持平"
+    ],
+    "errors": []
+  },
+  {
     "timestamp": "2027-01-01 09:00",
     "checked_count": 93,
     "new_discovered_count": 3,
